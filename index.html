@@ -105,7 +105,7 @@ if(t==4&&sp){let g=Math.min(sp,2-G.dt[p]);G.dt[p]+=g;s.push(g?`Special +${g}🎲
 if(t==1&&sp>1){let e=sp+sp%2;G.en[p]+=e;s.push(`Special +${e}⚡`)}
 else if(sp>=2){let k=Math.floor(sp/2);if(t==0){if(!NET&&p!==ME){pull(p,best(p),k)}else{G.tdlN=k;G.tdlP=p}s.push(`Special pull ${k}`)}if(t==3){heal(p,2*k);s.push(`Special heal ${2*k}`)}}
 if(has(p,'Gentle Giant')&&!G.dice.includes(0))pull(p,'g',1);lg(`${nm(p)}: ${F.length?G.dice.map(d=>F[d]).join(' '):''} → ${s.join(', ')||'nothing'}`);G.ph=G.tdlN?'tdl':'buy';draw_()}
-function tdlPick(m){if(G.over!=null||G.ph!='tdl'||G.tdlP!==ME)return;let p=G.tdlP;G.tdlN--;pull(p,m,1);lg(`${nm(p)} advance${p?'':'s'} ${m=='g'?'Fame':'Destruction'} (Tidal Rex)`);if(G.tdlN<=0){G.tdlN=0;G.ph='buy'}draw_()}
+function tdlPick(m){if(G.over!=null||G.ph!='tdl'||G.tdlP!==ME)return;let p=G.tdlP;G.tdlN--;pull(p,m,1);if(G.tdlN<=0){G.tdlN=0;G.ph='buy'}draw_()}
 const BZ={'Roadblock':6,'Parade':1,'Wrecking Ball':0,'Big Show':3,'Jackpot':2,'Orbital Strike':0},BI=['🐾','❤️','⚡','🎲','','','🚧'];
 function applyTok(m,t,p){check()}
 function bz(p,b){if(has(p,'Unchained')){hurt(1-p,1,0);return}lg(`${nm(p)} hit a Buzz ${BI[b]}`);if(b==0)hurt(1-p,1,0);if(b==1)heal(p,1);if(b==2)G.en[p]++;if(b==3)G.dt[p]=Math.min(2,G.dt[p]+1)}
