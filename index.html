@@ -99,7 +99,7 @@ if(G.t[p]==5&&c[5]>1){if(pick===undefined){let a=aiPick(p,c);pick=SPK(c[5])[0].m
 if(c[0]){let m=G.t[p]==2&&c[5]>1?c[5]:1,d=c[0]*m+(has(p,'Sharp Claws')?1:0);hurt(o,d,1);s.push(`${d} damage${m>1?` (${c[0]}🐾 × ${m}❗)`:''}`)}
 if(c[1]){heal(p,c[1]);G.healT=G.healT||[0,0];G.healT[p]+=c[1];s.push(`heal ${c[1]}`)}
 if(c[2]&&has(1-p,'Superconductor')){if(!NET&&1-p===1){G.en[1-p]+=c[2];G.keep[1-p].splice(G.keep[1-p].indexOf('Superconductor'),1);lg('Rival gains '+c[2]+' energy (Superconductor)')}else G.scP={n:c[2],o:1-p}}if(c[2]){G.en[p]+=c[2];s.push(`+${c[2]}⚡`)}
-[3,4].forEach(f=>{if(c[f]>=3){let n=c[f]-2;if(f==4&&has(p,'Thunder Stomp')){G.ts=G.ts||[0,0];G.ts[1-p]=1}pull(p,f==3?'g':'h',n);s.push(`${N[f]} +${n}`)}});
+[3,4].forEach(f=>{if(c[f]>=3){let n=c[f]-2;if(f==4&&has(p,'Thunder Stomp')){G.ts=G.ts||[0,0];G.ts[1-p]=1}pull(p,f==3?'g':'h',n)}});
 let t=G.t[p],sp=c[5];
 if(t==4&&sp){let g=Math.min(sp,2-G.dt[p]);G.dt[p]+=g;s.push(g?`Special +${g}🎲`:'Special: 🎲 already full')}
 if(t==1&&sp>1){let e=sp+sp%2;G.en[p]+=e;s.push(`Special +${e}⚡`)}
