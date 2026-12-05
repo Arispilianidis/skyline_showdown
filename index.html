@@ -183,35 +183,79 @@ ACTS.forEach(n=>{window[n]=function(...a){
   if(NET&&G)NET.send({t:'act',n,a,h:hashG()});
   if(G)draw_();
 }});
-function setStatus(html){const e=document.getElementById('nst');if(e)e.innerHTML=html;if(G&&G.log){lg(html.replace(/<[^>]+>/g,''));draw_()}}
+let LB={host:false,code:'',loc:0,p:[-1,-1],started:false},LMSG='';
+function setStatus(h){LMSG=h;const e=document.getElementById('lst');if(e)e.innerHTML=h}
 function mismatch(){setStatus('Out of sync. Reload both windows to start again.')}
-function opponentLeft(){if(CLOSING)return;NET=null;if(G&&G.over==null){G.over=ME;lg('Opponent left. You win!')}setStatus('Opponent left the match.')}
+function opponentLeft(){
+  if(CLOSING)return;NET=null;
+  if(STARTED){if(G&&G.over==null){G.over=ME;lg('Opponent left. You win!');draw_()}return}
+  LB.p=[-1,-1];LB.started=false;setStatus('Opponent left the lobby.');lobbyDraw();
+}
 function closeNet(){CLOSING=true;if(NET){try{NET.close()}catch(e){}NET=null}if(NETPEER){try{NETPEER.destroy()}catch(e){}NETPEER=null}CLOSING=false}
-function startNet(seed,t0,t1,loc){LOC=loc;ME=loc;STARTED=true;RS=seed;startWith(t0,t1)}
+function startNet(seed,t0,t1,loc){LOC=loc;ME=loc;STARTED=true;LB.started=true;RS=seed;startWith(t0,t1);draw_()}
+function hostClaim(who,i){
+  if(LB.started)return;
+  if(LB.p[1-who]===i){
+    if(who===1&&NET)NET.send({t:'taken',i});else setStatus('That titan is already taken by your rival.');
+    return;
+  }
+  LB.p[who]=i;if(NET)NET.send({t:'picks',p:LB.p});lobbyDraw();
+}
+function claimPick(i){
+  if(!NET||LB.started)return;
+  if(LB.host)hostClaim(0,i);else NET.send({t:'claim',i});
+}
+function startOnline(){
+  if(!LB.host||!NET||LB.started||LB.p[0]<0||LB.p[1]<0)return;
+  const seed=(Math.random()*4294967296)>>>0;
+  NET.send({t:'start',seed,t0:LB.p[0],t1:LB.p[1]});
+  startNet(seed,LB.p[0],LB.p[1],0);
+}
 function onRemote(m){
   if(m.t==='act'){runAct(m.n,m.a,1-LOC);if(G)draw_();if(m.h!==undefined&&m.h!==hashG())mismatch()}
-  else if(m.t==='hello'){if(STARTED||!NET)return;const seed=(Math.random()*4294967296)>>>0;NET.send({t:'start',seed,t0:PICK,t1:m.pick});startNet(seed,PICK,m.pick,0)}
+  else if(m.t==='claim'){if(LB.host)hostClaim(1,m.i)}
+  else if(m.t==='picks'){LB.p=m.p;lobbyDraw()}
+  else if(m.t==='taken'){setStatus('That titan was just taken. Pick another one.');lobbyDraw()}
   else if(m.t==='start'){if(!STARTED)startNet(m.seed,m.t0,m.t1,1)}
 }
 function attach(conn,isHost){
-  conn.on('open',()=>{NET={send:m=>{if(conn.open)conn.send(m)},close:()=>conn.close()};
-    if(isHost)setStatus('Opponent connected. Starting...');
-    else{conn.send({t:'hello',pick:PICK});setStatus('Connected. Waiting for the host to start...')}});
+  conn.on('open',()=>{
+    NET={send:m=>{if(conn.open)conn.send(m)},close:()=>conn.close()};
+    if(isHost){NET.send({t:'picks',p:LB.p});setStatus('Opponent connected. Both of you pick a titan.')}
+    else setStatus('Connected. Pick your titan.');
+    lobbyDraw();
+  });
   conn.on('data',onRemote);
   conn.on('close',opponentLeft);
   conn.on('error',opponentLeft);
 }
+function lobbyDraw(){
+  const L=LB.loc,ready=!!NET&&!LB.started&&LB.p[0]>=0&&LB.p[1]>=0;
+  app.innerHTML=`<h1>Online lobby</h1><p>Room code: <b>${LB.code}</b>${LB.host?' (share it with your opponent)':''}</p><p id="lst" class="mk">${LMSG}</p><div class="grid">`+
+    T.map((t,i)=>{
+      const mine=LB.p[L]===i,theirs=LB.p[1-L]===i;
+      const dis=!NET||LB.started||theirs;
+      return `<button class="tc${t.img?' full':''}" style="background:${t.g};--r:${t.r};${mine?'outline:4px solid #ffd166;':''}"${dis?' disabled':''} onclick="claimPick(${i})"><div class="gl"></div><span class="hpb">${t.hp} ❤️</span><div class="em">${t.img?`<img src="${t.img}" alt="">`:ART[i]}</div>${SKY}<div class="nm">${t.n}</div><div class="in">${mine?'You':theirs?'Rival':''}</div></button>`;
+    }).join('')+
+    `</div><p>${LB.host?`<button${ready?'':' disabled'} onclick="startOnline()">Start match</button> `:''}<button onclick="leaveLobby()">Leave</button></p>`;
+}
+function leaveLobby(){closeNet();LB={host:false,code:'',loc:0,p:[-1,-1],started:false};LMSG='';menu()}
 function mkCode(){const L='ABCDEFGHJKMNPQRSTUVWXYZ';let c='';for(let i=0;i<4;i++)c+=L[Math.floor(Math.random()*L.length)];return c}
 function ICE(){return window.RR_ICE||[{urls:'stun:stun.l.google.com:19302'}]}
-function hostGame(){closeNet();STARTED=false;PICK=+document.getElementById('pk').value;const code=mkCode();
-  const peer=new Peer('skyshow-'+code,{config:{iceServers:ICE()}});NETPEER=peer;
-  setStatus('Waiting for your opponent. Code: <b>'+code+'</b>');
+function hostGame(){
+  closeNet();STARTED=false;LMSG='';LB={host:true,code:mkCode(),loc:0,p:[-1,-1],started:false};
+  const peer=new Peer('skyshow-'+LB.code,{config:{iceServers:ICE()}});NETPEER=peer;
+  setStatus('Waiting for your opponent to join.');lobbyDraw();
   peer.on('connection',conn=>{if(NET){conn.close();return}attach(conn,true)});
-  peer.on('error',e=>{if(e.type==='unavailable-id'){peer.destroy();hostGame()}else setStatus('Error: '+e.type)})}
-function joinGame(code){closeNet();STARTED=false;PICK=+document.getElementById('pk').value;code=(code||'').trim().toUpperCase();if(!code)return;
-  const peer=new Peer(undefined,{config:{iceServers:ICE()}});NETPEER=peer;setStatus('Connecting...');
+  peer.on('error',e=>{if(e.type==='unavailable-id'){peer.destroy();hostGame()}else setStatus('Error: '+e.type)});
+}
+function joinGame(code){
+  closeNet();STARTED=false;code=(code||'').trim().toUpperCase();if(!code)return;
+  LMSG='';LB={host:false,code,loc:1,p:[-1,-1],started:false};setStatus('Connecting...');lobbyDraw();
+  const peer=new Peer(undefined,{config:{iceServers:ICE()}});NETPEER=peer;
   peer.on('open',()=>{const conn=peer.connect('skyshow-'+code,{reliable:true});attach(conn,false)});
-  peer.on('error',e=>setStatus(e.type==='peer-unavailable'?'No match with that code':'Error: '+e.type))}
-function onlineBox(){return `<details class="card" open><summary><b>Play online (2 players)</b></summary><p class="mk">Pick your titan, then host a game or join with a code.</p><p><select id="pk">${T.map((t,i)=>`<option value="${i}">${t.n}</option>`).join('')}</select> <button onclick="hostGame()">Host a game</button></p><p><input id="cd" maxlength="4" placeholder="CODE" style="text-transform:uppercase;width:90px"> <button onclick="joinGame(document.getElementById('cd').value)">Join</button></p><p id="nst" class="mk"></p></details>`}
+  peer.on('error',e=>setStatus(e.type==='peer-unavailable'?'No match with that code.':'Error: '+e.type));
+}
+function onlineBox(){return `<details class="card" open><summary><b>Play online (2 players)</b></summary><p class="mk">Host a game and share the code, or join with a code. Then both of you pick a titan (no duplicates).</p><p><button onclick="hostGame()">Host a game</button></p><p><input id="cd" maxlength="4" placeholder="CODE" style="text-transform:uppercase;width:90px"> <button onclick="joinGame(document.getElementById('cd').value)">Join</button></p></details>`}
 menu();
 </script></body></html>
