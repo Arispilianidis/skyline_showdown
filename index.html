@@ -192,10 +192,10 @@ function historyBox(){let h=histList(),w=h.filter(x=>x.w).length;let rows=h.slic
 function settingsBox(){return `<details class="card"><summary><b>Sound</b></summary><p>Sound effects <input type="range" min="0" max="100" value="${Math.round(vol('sfx')*100)}" oninput="setVol('sfx',this.value)"></p><p>Music <input type="range" min="0" max="100" value="${Math.round(vol('music')*100)}" oninput="setVol('music',this.value)"></p></details>`}
 let SFX_DONE=null,BUYLOG=0,DR=null,SRC=null,DIC=false;
 function playEnd(won){try{const A=ac();const notes=won?[523,659,784,1047]:[392,330,262,196];notes.forEach((f,i)=>{const o=A.createOscillator(),g=A.createGain(),t=A.currentTime+i*(won?0.14:0.3);o.type=won?'triangle':'sawtooth';o.frequency.value=f;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.25,t+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t+(won?0.3:0.5));o.connect(g).connect(SG);o.start(t);o.stop(t+(won?0.35:0.55))})}catch(e){}}
-let WBUY=false,BTIMER=null,RDY=0,RLG=null,RLT=null,LPOS=null,RNAME=null;
+let WBUY=false,BTIMER=null,RDY=0,RLG=null,RLT=null,LPOS=null,RNAME=null,DISC=null,RCT=null,NETCONN=null,REJ=0,RTICK=0;
 function readyState(){let on=!!(G&&G.cur==ME&&G.ph=='buy'&&G.over==null);if(on&&!WBUY){clearInterval(BTIMER);RDY=0;BTIMER=setInterval(()=>{RDY=1;draw_()},3000)}if(!on){clearInterval(BTIMER);BTIMER=null;RDY=0}WBUY=on;let r=RDY;if(RDY==1)RDY=0;return r}
 function draw_(){if(!G)return;let RC=readyState();let o=G.over;let pl=p=>{let i=G.t[p],t=T[i];return `<div class="card pl ${G.cur==p&&o==null?'on':''}">${G.ts&&G.ts[p]?'<span class="dis tsb">−1 🎲</span>':''}<div class="face" style="background:${t.g}">${t.img?`<img src="${t.img}" alt="">`:ART[i]}</div><div class="nm">${t.n}</div><div class="pow">${t.p}</div><div class="dial" style="--v:${100*G.hp[p]/G.mx[p]}%" aria-label="Health ${G.hp[p]} of ${G.mx[p]}"><div><b>${G.hp[p]}</b><small>/ ${G.mx[p]} ❤️</small></div></div><div class="res"><span>⚡ ${G.en[p]}</span><span>🎲 ${G.dt[p]}</span></div><div class="own">${G.keep[p].map((n,i)=>kimg(n,p+'-'+i)).join('')||'<small class="mk">No cards</small>'}</div></div>`};
-let h=`<h1>Skyline Showdown</h1>`;if(G.scP&&G.scP.o===ME)h+=`<div class="card bar"><b>Superconductor: ${rivName()} gained ${G.scP.n} energy. Discard it to gain ${G.scP.n} energy too?</b><div class="row"><button class="p" onclick="scpUse(true)">Discard and gain ${G.scP.n} energy</button><button onclick="scpUse(false)">Keep it</button></div></div>`;
+let h=`<h1>Skyline Showdown</h1>`;if(DISC)h+=`<div class="card bar"><b>Connection lost. Trying to reconnect… ${Math.max(0,120-Math.floor((Date.now()-DISC)/1000))}s</b><div class="mk">The game continues from where you left off once the connection is back.</div></div>`;if(G.scP&&G.scP.o===ME)h+=`<div class="card bar"><b>Superconductor: ${rivName()} gained ${G.scP.n} energy. Discard it to gain ${G.scP.n} energy too?</b><div class="row"><button class="p" onclick="scpUse(true)">Discard and gain ${G.scP.n} energy</button><button onclick="scpUse(false)">Keep it</button></div></div>`;
 if(o!=null){if(SFX_DONE!==G){SFX_DONE=G;playEnd(o===ME);recMatch(o===ME)}}if(o!=null)h+=`<div class="card bar end ${o===ME?'won':'lost'}"><h2>${o===ME?myName()+' wins! 🎉':rivName()+' wins. 💥'}</h2><button class="p" onclick="${NET?'againOnline()':'menu()'}">Play again</button></div>`;
 else{let my=G.cur==ME,say=!my?rivName()+' is playing…':G.ph=='pick'?'Pick a bonus symbol':G.ph=='tdl'?'Choose which marker to advance':G.ph=='buy'?(G.place?'Place your Buzz token':'Buy a card or end your turn'):G.rolls?'Tap dice to hold, then reroll or resolve':'Your turn: roll the dice';h+=`<div class="card bar ctl"><div class="say"><b>${say}</b> <span class="mk">Roll ${G.rolls}/${maxR(G.cur)}</span></div><div class="row">${G.dice.map((d,i)=>`<button class="die ${G.hold[i]?'h':''} ${RLG&&RLG[i]?'rolling':''}" onclick="tog(${i})"><span class="cube"><span class="f front">${F[d]}</span><span class="f back">${F[(d+3)%6]}</span><span class="f right">${F[(d+1)%6]}</span><span class="f left">${F[(d+4)%6]}</span><span class="f top">${F[(d+2)%6]}</span><span class="f bottom">${F[(d+5)%6]}</span></span></button>`).join('')}</div>`;
 if(my&&G.ph=='roll'&&G.rolls&&has(ME,'In the Shadows')&&!G.shU&&G.dice.includes(3))h+=`<button onclick="shRoll(ME)">Reroll Fame dice (In the Shadows)</button>`;if(my&&G.ph=='roll'&&!G.rolls&&G.dom&&G.dom[ME]&&G.keep[ME].length)h+=G.keep[ME].map((n,i)=>`<button onclick="domDiscard(${i})">Discard ${n} (reduce Dominate penalty)</button>`).join('');if(my&&G.ph=='roll'&&G.rolls&&has(ME,'Titanic Batteries')&&G.dice.length>=2&&G.dt[ME]<2&&!G.tbPick)h+=`<button onclick="tbStart()">Skip 2 dice: gain 1 dice token (Titanic Batteries)</button>`;if(my&&G.tbPick)h+=`<div class="row"><button class="p" onclick="tbSkip()">Skip the 2 held dice</button><button onclick="tbCancel()">Cancel</button></div>`;if(my&&G.ph=='roll'&&G.rolls&&has(ME,'Rebooting'))h+=`<button onclick="reb(ME)">Skip Resolve: gain 2 dice tokens and 2 energy (Rebooting)</button>`;if(my&&G.ph=='buy'&&T[G.t[ME]].n=='Moss Colossus'&&!G.place&&!(G.kU&&G.kU[ME])){let k=kc(0);if(k<2)h+=`<button onclick="kingPlace()">Place a King Buzz token</button>`;if(k>=1)h+=`<button onclick="kingMove()">Move a King Buzz token</button>`}if(my&&G.ph=='hib')h+=`<div class="row"><button class="p" onclick="hibDiscard(ME)">Discard Hibernation and take your turn</button><button onclick="hibSleep(ME)">Stay asleep: gain 6 ❤️ and end turn</button></div>`;if(my&&G.ph=='roll'&&!G.tbPick)h+=`<div class="row">${!G.rolls&&G.dt[ME]>0&&G.xd<2?`<button onclick="sdt()">🎲 Spend token (+1 die)</button>`:''}${G.xd?`<span class="mk">+${G.xd} extra</span>`:''}<button class="p" onclick="roll()" ${G.rolls>=maxR(ME)?'disabled':''}>${G.rolls?'Reroll unheld dice':'Roll dice'}</button><button onclick="resolve()" ${G.rolls?'':'disabled'}>Resolve</button></div>`;
@@ -213,7 +213,7 @@ ACTS.forEach(n=>{RAW[n]=window[n]});
 function hashG(){return JSON.stringify([G,RS],(k,v)=>(k==='log'||k==='place')?undefined:v)}
 function runAct(n,a,who){const s=ME;ME=who;DEPTH++;try{RAW[n](...a)}finally{DEPTH--;ME=s}}
 ACTS.forEach(n=>{window[n]=function(...a){
-  if(DEPTH>0)return RAW[n](...a);
+  if(DEPTH>0)return RAW[n](...a);if(DISC)return;
   runAct(n,a,ME);
   if(NET&&G)NET.send({t:'act',n,a,h:hashG()});
   if(G)draw_();
@@ -221,9 +221,14 @@ ACTS.forEach(n=>{window[n]=function(...a){
 let LB={host:false,code:'',loc:0,p:[-1,-1],started:false},LMSG='';
 function setStatus(h){LMSG=h;const e=document.getElementById('lst');if(e)e.innerHTML=h}
 function mismatch(){setStatus('Out of sync. Reload both windows to start again.')}
+function snapG(){return JSON.parse(JSON.stringify(G,(k,v)=>k==='place'?undefined:v))}
+function forfeit(){clearInterval(RCT);RCT=null;if(DISC&&G&&G.over==null){DISC=null;G.over=ME;lg('Opponent did not come back. '+myName()+' wins!');draw_()}}
+function startReconnect(){clearInterval(RCT);RTICK=0;RCT=setInterval(()=>{if(!DISC){clearInterval(RCT);return}if(Date.now()-DISC>120000){forfeit();return}RTICK++;if(RTICK%4==0){if(LB.host){if(NETPEER&&NETPEER.disconnected&&!NETPEER.destroyed){try{NETPEER.reconnect()}catch(e){}}}else rejoin()}draw_()},1000)}
+function rejoin(){if(REJ&&Date.now()-REJ<7000)return;REJ=Date.now();try{if(NETPEER)NETPEER.destroy()}catch(e){}const peer=new Peer(undefined,{config:{iceServers:ICE()}});NETPEER=peer;peer.on('open',()=>{const conn=peer.connect('skyshow-'+LB.code,{reliable:true});attach(conn,false)});peer.on('error',()=>{})}
 function opponentLeft(){
-  if(CLOSING)return;NET=null;
-  if(STARTED){if(G&&G.over==null){G.over=ME;lg('Opponent left. '+myName()+' wins!');draw_()}return}
+  if(CLOSING)return;
+  if(STARTED){if(G&&G.over==null){NET={send(){},close(){},dead:true};if(!DISC){DISC=Date.now();startReconnect()}draw_()}else NET=null;return}
+  NET=null;
   LB.p=[-1,-1];LB.started=false;setStatus('Opponent left the lobby.');lobbyDraw();
 }
 function closeNet(){CLOSING=true;RNAME=null;if(NET){try{NET.close()}catch(e){}NET=null}if(NETPEER){try{NETPEER.destroy()}catch(e){}NETPEER=null}CLOSING=false}
@@ -248,21 +253,22 @@ function startOnline(){
 }
 function onRemote(m){
   if(m.t==='act'){runAct(m.n,m.a,1-LOC);if(G)draw_();if(m.h!==undefined&&m.h!==hashG())mismatch()}
-  else if(m.t==='name'){RNAME=clean(m.n)||'Rival';if(STARTED)draw_();else lobbyDraw()}else if(m.t==='again'){LB.againR=true;if(LB.again)toLobby();else setStatus('Your rival wants to play again. Press Play again.')}else if(m.t==='claim'){if(LB.host)hostClaim(1,m.i)}
+  else if(m.t==='sync'){if(!LB.host&&STARTED){G=m.g;RS=m.rs;DISC=null;draw_()}}else if(m.t==='name'){RNAME=clean(m.n)||'Rival';if(STARTED)draw_();else lobbyDraw()}else if(m.t==='again'){LB.againR=true;if(LB.again)toLobby();else setStatus('Your rival wants to play again. Press Play again.')}else if(m.t==='claim'){if(LB.host)hostClaim(1,m.i)}
   else if(m.t==='picks'){LB.p=m.p;lobbyDraw()}
   else if(m.t==='taken'){setStatus('That titan was just taken. Pick another one.');lobbyDraw()}
   else if(m.t==='start'){if(!STARTED)startNet(m.seed,m.t0,m.t1,1)}
 }
 function attach(conn,isHost){
   conn.on('open',()=>{
-    NET={send:m=>{if(conn.open)conn.send(m)},close:()=>conn.close()};NET.send({t:'name',n:myName()});
+    NETCONN=conn;NET={send:m=>{if(conn.open)conn.send(m)},close:()=>conn.close()};NET.send({t:'name',n:myName()});
+    if(STARTED&&G){DISC=null;clearInterval(RCT);RCT=null;if(isHost)NET.send({t:'sync',g:snapG(),rs:RS});draw_();return}
     if(isHost){NET.send({t:'picks',p:LB.p});setStatus('Opponent connected. Both of you pick a titan.')}
     else setStatus('Connected. Pick your titan.');
     lobbyDraw();
   });
-  conn.on('data',onRemote);
-  conn.on('close',opponentLeft);
-  conn.on('error',opponentLeft);
+  conn.on('data',m=>{if(!NETCONN||NETCONN===conn)onRemote(m)});
+  conn.on('close',()=>{if(NETCONN===conn)opponentLeft()});
+  conn.on('error',()=>{if(NETCONN===conn)opponentLeft()});
 }
 function lobbyDraw(){
   const L=LB.loc,ready=!!NET&&!LB.started&&LB.p[0]>=0&&LB.p[1]>=0;
@@ -281,7 +287,7 @@ function hostGame(){
   closeNet();STARTED=false;LMSG='';LB={host:true,code:mkCode(),loc:0,p:[-1,-1],started:false};
   const peer=new Peer('skyshow-'+LB.code,{config:{iceServers:ICE()}});NETPEER=peer;
   setStatus('Waiting for your opponent to join.');lobbyDraw();
-  peer.on('connection',conn=>{if(NET){conn.close();return}attach(conn,true)});
+  peer.on('connection',conn=>{if(NET&&!(STARTED&&G&&G.over==null)){conn.close();return}attach(conn,true)});peer.on('disconnected',()=>{if(!peer.destroyed){try{peer.reconnect()}catch(e){}}});
   peer.on('error',e=>{if(e.type==='unavailable-id'){peer.destroy();hostGame()}else setStatus('Error: '+e.type)});
 }
 function joinGame(code){
