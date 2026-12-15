@@ -12,8 +12,8 @@ URL = f'http://127.0.0.1:{srv.server_port}/'
 FAST = """const T=setTimeout,P=performance.now.bind(performance);window.setTimeout=(f,m,...a)=>T(f,(m||0)/25,...a);performance.now=()=>P()*25;window.AudioContext=window.webkitAudioContext=undefined;"""
 # One click on a random enabled control. Returns what went wrong, '' when fine, 'wait' when there is nothing to click.
 CLICK = """(seed)=>{window._r=window._r||seed;const rnd=n=>{_r=(_r*16807)%2147483647;return _r%n};
-const vis=[...document.querySelectorAll('.over button,.ctl button:not(:disabled),.mkt button:not(:disabled),.bd [onclick]')].filter(e=>!(e.matches('.die')&&!canTog([...e.parentNode.children].indexOf(e)))&&!(e.matches('.mc')&&e.parentNode.querySelector('.buyc')));
-if(!vis.length)return 'wait';let l=vis.filter(e=>e.closest('.over')||e.closest('.buyc'));if(!l.length||rnd(8)==0&&!vis.some(e=>e.closest('.over')))l=vis;
+const vis=[...document.querySelectorAll('.over button,.ctl button:not(:disabled),.mkt button:not(:disabled),.bd [onclick]')].filter(e=>!(e.matches('.die')&&!canTog([...e.parentNode.children].indexOf(e))));
+if(!vis.length)return 'wait';let l=vis.filter(e=>e.closest('.over'));if(!l.length||rnd(8)==0&&!vis.some(e=>e.closest('.over')))l=vis;
 const main=l.filter(e=>!e.matches('.die')&&!e.closest('.bd'));if(main.length&&rnd(3))l=main;const e=l[rnd(l.length)];
 e.scrollIntoView({block:'nearest',inline:'nearest'});const b=e.getBoundingClientRect(),x=b.left+b.width/2,y=b.top+b.height/2,t=document.elementFromPoint(x,y),name=(e.textContent.trim()||e.getAttribute('onclick')||e.className);
 window._last=name;if(!t||!(e===t||e.contains(t)))return 'covered: '+name+' by '+(t?t.outerHTML.slice(0,120):'nothing')+' at '+[x,y].map(Math.round);
@@ -54,7 +54,7 @@ def online(b):
     a.fill('#pn', 'Anna'); a.press('#pn', 'Tab'); g.fill('#pn', 'Bo'); g.press('#pn', 'Tab')
     a.click('button:has-text("Host a game")'); code = a.evaluate('LB.code'); a.wait_for_function('NETPEER&&NETPEER.open', timeout=20000)
     g.fill('#cd', code.lower()); g.press('#cd', 'Enter'); g.wait_for_function('NET', timeout=20000); a.wait_for_function('NET')
-    a.locator('.pick .tc').nth(3).click(); a.wait_for_timeout(300); g.locator('.pick .tc').nth(0).click(); a.wait_for_selector('button:has-text("Start match"):not([disabled])'); a.click('button:has-text("Start match")')
+    a.locator('.pick .tc').nth(3).click(); a.wait_for_timeout(300); g.locator('.pick .tc').nth(0).click(); assert a.locator('button:has-text("Start match")').is_disabled(); g.click('button:has-text("Ready")'); a.wait_for_selector('button:has-text("Start match"):not([disabled])'); a.click('button:has-text("Start match")')
     g.wait_for_function('STARTED&&G'); same('at the start'); assert a.evaluate('rivName()') == 'Bo' and g.evaluate('rivName()') == 'Anna'; print('ok   connected, named and started', flush=True)
     def play(limit, stop):
         n = 0; t = time.time()
