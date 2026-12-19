@@ -37,6 +37,7 @@ function page() {
 const FACE = { s: 0, h: 1, e: 2, f: 3, d: 4, x: 5 }; // smash heal energy fame destruction special
 const dice = s => [...s].map(x => FACE[x]);
 function game(opt = {}) {
+  if (opt.ed === 'b') return tbgame(opt);
   const p = page();
   p.run('autoRoll=()=>{};ai=()=>{};RS=12345;');
   const t = opt.t || [1, 1];
@@ -72,4 +73,33 @@ function game(opt = {}) {
   p.cell = m => p.run(`cellAt('${m}',G.pos['${m}'])`);
   return p;
 }
-module.exports = { page, game, dice, FACE, html, src };
+
+// A Tokyo Bay position for one rule check (opt.ed 'b' in game()). Seat 0 is to move, nothing happens by itself.
+// opt: t (monsters, indexes into TBM), hp, en, dt, keep, cap (captured tile types per seat), pos {g,h}, tl {g:{pos:type},h:{...}}, dice, rolls, mkt (card names), cur, ph, ds (stack, last is drawn first), sup
+function tbgame(opt = {}) {
+  const p = page();
+  p.run('autoRoll=()=>{};ai=()=>{};tbAi=()=>{};tbShop=()=>{};tbAiAns=()=>{};ED=EDT.b;RS=12345;');
+  const t = opt.t || [0, 1];
+  p.run(`startWith(${t[0]},${t[1]},'b');RS=12345;`);
+  if (p.G.cur !== 0) p.run('G.cur=0;G.snap=null;G.en=[0,1];');
+  p.G.first = false; p.run('tbBegin()');
+  const G = p.G; G.log.length = 0; G.en = [0, 0];
+  for (const k of ['hp', 'en', 'dt', 'mx', 'sup']) if (opt[k]) G[k] = opt[k].map(x => Array.isArray(x) ? [...x] : x);
+  p.id = n => { const i = p.run('CB').findIndex(c => c[0] === n); if (i < 0) throw new Error('no card ' + n); return i };
+  if (opt.keep) { G.keep = opt.keep.map(a => [...a]); const used = G.keep.flat().map(p.id); G.deck = G.deck.filter(i => !used.includes(i)); G.mkt = G.mkt.map(i => used.includes(i) ? G.deck.pop() : i) }
+  if (opt.cap) G.cap = opt.cap.map(a => [...a]);
+  if (opt.pos) Object.assign(G.pos, opt.pos);
+  if (opt.tl) for (const m of ['g', 'h']) Object.assign(G.tl[m], opt.tl[m] || {});
+  if (opt.ds) G.ds = [...opt.ds];
+  if (opt.mkt) { G.mkt = opt.mkt.map(p.id); G.deck = G.deck.filter(i => !G.mkt.includes(i)) }
+  if (opt.cur) { G.cur = opt.cur; G.snap = null }
+  if (opt.dice) { G.dice = dice(opt.dice); G.hold = G.dice.map(() => false); G.rolls = opt.rolls || 3; G.ph = 'roll' }
+  if (opt.ph) G.ph = opt.ph;
+  // Answers every open question the cheap way (no support token, first option), or with the given choices in order.
+  p.pass = (...c) => { let n = 0; while (p.G.q && n++ < 40) { const q = p.G.q, i = c.length ? c.shift() : q.k === 'sup' ? q.o.length - 1 : 0; p.run('ME=' + q.p); p.act('tbAns', i); p.run('ME=0') } };
+  p.buy = (n, ...c) => { G.ph = 'buy'; const i = p.id(n); G.mkt = [G.mkt[0], G.mkt[1], i].map((x, k) => k < 2 && x === i ? G.deck.find(d => d !== i && !G.mkt.includes(d)) : x); G.deck = G.deck.filter(d => !G.mkt.includes(d)); if (!opt.en) G.en[0] = 30; const b = G.en[0]; p.act('buy', 2); p.pass(...c); return b };
+  p.resolve = (s, ...c) => { if (s) { G.dice = dice(s); G.hold = G.dice.map(() => false) } G.rolls = G.rolls || 3; G.ph = 'roll'; p.act('resolve'); p.pass(...c) };
+  p.end = () => { p.G.q = null; p.G.ph = 'buy'; p.run('tbEnd()') };
+  return p;
+}
+module.exports = { page, game, tbgame, dice, FACE, html, src };

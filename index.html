@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Skyline Showdown</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bangers&display=swap" rel="stylesheet">
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><title>Skyline Showdown: Tokyo Bay</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bangers&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f6f1ea;--fg:#1d1b22;--cd:#fff;--ac:#d6336c;--mu:#6b6675;--bd:#d9d2c7;--bl:#2b6cb0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17141f;--fg:#f1edf7;--cd:#241f31;--ac:#ff6b9a;--mu:#a49db5;--bd:#3b3450;--bl:#6cb2ff;color-scheme:dark}}
@@ -34,7 +34,6 @@ details{font-size:.9rem}.pk{outline:2px dashed var(--ac);cursor:pointer}.x{opaci
 .mkt{display:flex;justify-content:center;gap:8px}.mkt .mc{position:relative;flex:0 1 160px;min-width:0;display:flex;flex-direction:column;justify-content:flex-start;padding:6px;text-align:center;border-radius:12px}.mkt .ca{height:130px;margin-bottom:4px;object-fit:contain}.mkt b{font-size:.85rem}.mkt small{font-size:.75rem;line-height:1.25}.mkt .cost{position:absolute;top:10px;left:10px;background:rgba(0,0,0,.65);color:#fff;border-radius:20px;padding:1px 8px;font-size:.8rem;font-weight:700}
 .pl{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}.pl .who{font-weight:700}.face{width:100%;height:150px;border-radius:10px;overflow:hidden}.face svg,.face img{width:100%;height:100%;display:block}.face img{object-fit:cover}.pl .nm{font-size:1.4rem;line-height:1}.pow{font-size:.8rem;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px}
 .dial{width:104px;height:104px;border-radius:50%;background:conic-gradient(var(--ac) var(--v),var(--bd) 0);display:grid;place-items:center;margin-top:4px}.dial>div{width:82px;height:82px;border-radius:50%;background:var(--cd);display:flex;flex-direction:column;justify-content:center}.dial b{font:800 2.2rem/1.05 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-variant-numeric:lining-nums}.res{display:flex;gap:14px;font-weight:700;font-size:1.05rem}.own{display:flex;flex-wrap:wrap;justify-content:center;gap:4px}.own span{font-size:.75rem;border:1px solid var(--bd);border-radius:20px;padding:1px 8px}
-@media (max-width:860px){.face{height:100px}.mkt .ca{height:60px}}
 .tc.full{min-height:0;aspect-ratio:1.26/1;align-self:start}.tc.full .em{top:0;height:100%}.tc.full .em img{object-fit:contain}.tc.full .sky{display:none}.tc.full .nm,.tc.full .in{display:none}.tc .hpb{position:absolute;right:10px;top:10px;background:rgba(0,0,0,.55);border-radius:20px;padding:2px 10px;font-weight:700}
 .mkt .mc{padding:0;overflow:visible;height:auto;flex:0 1 160px}.mkt .dis{position:absolute;top:10px;left:40px;background:#e4482b;color:#fff;border-radius:20px;padding:1px 7px;font-size:.8rem;font-weight:700;border:2px solid #fff}.mkt .mc .ca{width:100%;height:auto;aspect-ratio:200/277;margin:0;border-radius:12px;object-fit:cover;display:block}.mkt .bz{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.65);color:#fff;border-radius:20px;padding:1px 8px;font-size:.8rem;font-weight:700}.mkt .mc:disabled{cursor:default}.mkt.live .mc,.mkt.live .mc:disabled{opacity:1;filter:none}.mkt.idle .mc,.mkt.idle .mc:disabled{opacity:.9;filter:grayscale(.4)}.mkt.live .mc.ok{box-shadow:0 0 0 2px #2ecc71}.mkt.live .mc.no{box-shadow:0 0 0 2px #e74c3c}@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08);opacity:1}100%{transform:scale(1)}}@keyframes glow{0%,100%{box-shadow:0 0 0 #ffd43b}50%{box-shadow:0 0 28px #ffd43b}}@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-6px)}80%{transform:translateX(4px)}}@keyframes fade{from{opacity:0}to{opacity:1}}.bar.lost h2{filter:grayscale(1)}}.bar.end h2{animation:pop .6s ease-out both}.bar.won{animation:glow 1.2s ease-in-out 3}.bar.lost{animation:shake .5s ease-in-out both,fade 1.2s ease-out both}@media (prefers-reduced-motion:reduce){.bar.end,.bar.end h2{animation:none}}.die{width:56px;height:56px;padding:0;background:none;border:none;box-shadow:none;perspective:260px;cursor:pointer}.die .cube{position:relative;display:block;width:40px;height:40px;margin:8px auto;transform-style:preserve-3d;transform:rotateX(-10deg) rotateY(-12deg);transition:transform .4s}.die .f{position:absolute;left:0;top:0;width:40px;height:40px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:20px;line-height:1;background:linear-gradient(150deg,#ff7a7a,#d73a3a 60%,#b02a2a);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2),inset -5px -5px 9px rgba(0,0,0,.25);backface-visibility:hidden;color:#fff}.die .f img{height:22px;vertical-align:middle}.die .front{transform:translateZ(20px)}.die .back{transform:rotateY(180deg) translateZ(20px)}.die .right{transform:rotateY(90deg) translateZ(20px)}.die .left{transform:rotateY(-90deg) translateZ(20px)}.die .top{transform:rotateX(90deg) translateZ(20px)}.die .bottom{transform:rotateX(-90deg) translateZ(20px)}.die:hover .cube{transform:rotateX(-6deg) rotateY(-8deg)}.die.h .cube{filter:drop-shadow(0 0 6px var(--bl)) drop-shadow(0 0 2px #fff)}@keyframes readyFlash{0%,100%{background:var(--ac);border-color:var(--ac);color:#fff}50%{background:#ffd43b;border-color:#ffd43b;color:#1d1b22}}@keyframes readyBox{0%,100%{border-color:var(--bd);box-shadow:0 0 0 0 transparent}50%{border-color:#ffd43b;box-shadow:0 0 0 3px #ffd43b,0 0 26px 6px #ffd43b}}.endrow{margin-top:10px}button.p.flash{font-weight:800;animation:readyFlash 1s ease-in-out infinite}.card.bar.ctl:has(.flash){animation:readyBox 1s ease-in-out infinite}@media (prefers-reduced-motion:reduce){button.p.flash{animation:none;background:#ffd43b;border-color:#ffd43b;color:#1d1b22}.card.bar.ctl:has(.flash){animation:none;border:3px solid #ffd43b}}@keyframes tumble{from{transform:rotateX(-10deg) rotateY(-12deg)}to{transform:rotateX(710deg) rotateY(708deg)}}.die.rolling .cube{animation:tumble .8s cubic-bezier(.15,.6,.3,1) 1;will-change:transform}@media (prefers-reduced-motion:reduce){.die.rolling .cube{animation:none}}.card.bar.ctl{height:172px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:10px 14px;overflow:hidden}.card.bar.ctl .say{margin:0}.card.bar.ctl .row{margin:0;gap:8px;justify-content:center;align-items:center}.card.bar.ctl .die .cube{margin:2px auto}@keyframes hop{0%{transform:translateY(0) scale(1)}35%{transform:translateY(-26px) scale(1.25)}65%{transform:translateY(3px) scale(.92)}85%{transform:translateY(-3px) scale(1.04)}100%{transform:none}}g.hop{animation:hop .7s ease-out;transform-box:fill-box;transform-origin:center}@media (prefers-reduced-motion:reduce){g.hop{animation:none}}.fx{position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);z-index:60;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:8px;background:var(--cd);border:3px solid var(--ac);border-radius:16px;padding:14px 18px;box-shadow:0 18px 50px rgba(0,0,0,.55);text-align:center;max-width:90vw;animation:fxin ease both}
 @keyframes fxin{0%{opacity:0;transform:translate(-50%,-50%) scale(.5)}18%{opacity:1;transform:translate(-50%,-50%) scale(1.05)}25%,85%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-70%) scale(.9)}}
@@ -49,7 +48,7 @@ details{font-size:.9rem}.pk{outline:2px dashed var(--ac);cursor:pointer}.x{opaci
 .own img{width:62px;border-radius:6px;display:block}
 #peek{position:fixed;z-index:50;border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.6)}
 .mw{position:relative;display:flex;flex:0 1 160px;min-width:0}.mkt .mw .mc{flex:1;width:100%;min-width:0}
-#peek{pointer-events:auto;cursor:default}#peek img{display:block;width:100%;height:100%;border-radius:14px}#peek.go{cursor:pointer}
+#peek .tip{position:absolute;left:0;right:0;top:100%;margin:8px auto 0;width:max-content;max-width:100%;background:rgba(0,0,0,.78);color:#fff;border-radius:20px;padding:5px 14px;font-weight:700;font-size:.9rem;pointer-events:none}#peek{pointer-events:auto;cursor:default}#peek img{display:block;width:100%;height:100%;border-radius:14px}#peek.go{cursor:pointer}
 .recap{font-size:.9rem;border:1px solid var(--bd);border-left:4px solid var(--ac);border-radius:8px;padding:4px 10px}
 .arena{grid-template-columns:1fr 1fr;grid-template-areas:none}
 .arena .mid{display:contents}.mid>*,.side{grid-column:1/-1;order:1}.arena>.pl{order:2}.mid>.mkt,.mid>.bd{order:3}.side{order:4;min-width:0}
@@ -98,11 +97,75 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
 @keyframes dmg{0%{opacity:0;transform:translateY(14px) scale(.6)}15%{opacity:1;transform:scale(1.25)}30%,70%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-16px)}}@media (prefers-reduced-motion:reduce){.dial .dmg{animation:none}}
 .mkt .dis{top:-7px;left:auto;right:-7px;z-index:2}.own .mk{grid-column:1/-1}.bar .why{margin:0}.bar.end{justify-content:center}.bar.end h2{font-size:1.5rem}
 @media (min-width:1100px) and (min-height:600px){.ingame .bar.end{height:172px;box-sizing:border-box}.ingame .pl .own.few{grid-template-columns:repeat(2,minmax(0,1fr))}.ingame .pl .own.few img{max-width:110px}}
-@media (max-width:860px){.grid{grid-template-columns:1fr 1fr;gap:10px}.tc{transform:none}
-.arena>.pl{display:grid;grid-template-columns:64px 1fr;gap:2px 6px;padding:6px;align-content:start;justify-items:center}.ingame .face{height:70px;grid-row:1/3}.ingame .face .who{left:2px;bottom:2px;font-size:.62rem;padding:0 6px}.pl .nm{font-size:1.05rem}.ingame .dial{width:58px;height:58px;margin:0}.dial>div{width:46px;height:46px}.dial b{font-size:1.15rem}.dial small{font-size:.58rem}.dial .dmg{right:-34px}.pl .pow,.pl .res,.pl .own{grid-column:1/-1}.pl .pow{font-size:.7rem}.pl .pow img[alt*='any symbol'],.pl .pow img{max-height:40px;width:auto}
-.ingame .own{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;width:100%}.ingame .own img{width:46px;flex:none}.mid>.bd{order:2!important}.mid>.mkt{order:2!important}.arena>.pl{order:1}.ctl .dice{gap:2px!important}.ctl .die{width:46px;height:46px}}
+@media (max-width:860px){.grid{grid-template-columns:1fr 1fr;gap:10px}.tc{transform:none}}
 @media (min-width:1100px) and (min-height:600px){.ingame .card.bar.ctl .extra,.ingame .card.bar.ctl .act{flex-wrap:nowrap;justify-content:safe center;overflow-x:auto;overflow-y:hidden;max-width:100%;scrollbar-width:thin}.ingame .ctl .extra button,.ingame .ctl .act button{flex:none;white-space:nowrap}.ingame .ctl .grp{flex-wrap:nowrap}.ingame .ctl .act button.p.sm{padding:4px 7px;font-size:.8rem}.ingame .ctl .extra{gap:6px;font-size:.76rem}.ingame .ctl .extra button{font-size:.76rem;padding:3px 7px}}
-@media (max-width:860px){.mid>.card.bar{order:0!important}.arena>.pl{order:1!important}.pl .nm{grid-column:1/-1;order:1}.pl .res{order:2}.pl .pow{order:3}.pl .own{order:4}.ingame .face{grid-row:auto}}
+/* Phones and tablets (below 1100px wide): the game fits one screen, the action bar sits at the bottom, log/cards/buzz/menu open as sheets */
+.mtop,.msh{display:none}
+@media (max-width:1099px){
+body.ingame{touch-action:manipulation;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+body.ingame main{max-width:none;height:100vh;height:100dvh;padding:0;box-sizing:border-box}
+body.ingame .arena{--g:6px;--tp:calc(env(safe-area-inset-top) + 54px);display:grid;height:100%;min-height:540px;margin:0;box-sizing:border-box;gap:var(--g);padding:calc(var(--g) + env(safe-area-inset-top)) calc(var(--g) + env(safe-area-inset-right)) calc(var(--g) + env(safe-area-inset-bottom)) calc(var(--g) + env(safe-area-inset-left));grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto auto}
+body.ingame .arena>.mtop{display:flex;grid-row:1;grid-column:1/-1;align-items:center;gap:4px;min-width:0}
+.mtop .mt{flex:1;min-width:0;font:400 1.2rem/1 Bangers,Impact,"Arial Black",sans-serif;letter-spacing:1px;text-shadow:1px 1px 0 var(--ac);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mtop button{flex:none;min-height:40px;padding:6px 10px;font-size:.85rem}
+/* players */
+body.ingame .arena>.pl{display:grid;grid-template-columns:44px minmax(0,1fr) auto;grid-template-areas:'f n d' 'f r d' 'o o o' 'p p p';gap:2px 8px;align-items:center;justify-items:start;align-content:start;text-align:left;margin:0;padding:6px;min-height:0;overflow:hidden}
+body.ingame .arena>.pl.mine{grid-row:2;grid-column:1}body.ingame .arena>.pl.theirs{grid-row:2;grid-column:2}
+body.ingame .pl .face{grid-area:f;width:44px;height:44px;border-radius:8px}
+body.ingame .face .who{left:0;right:0;bottom:0;border-radius:0;padding:0;text-align:center;font-size:.58rem;line-height:1.5;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.ingame .pl .nm{grid-area:n;max-width:100%;font-size:.9rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.ingame .pl .res{grid-area:r;gap:8px;font-size:.85rem}
+body.ingame .pl .dial{grid-area:d;width:50px;height:50px;margin:0}body.ingame .dial>div{width:40px;height:40px;align-items:center;text-align:center}body.ingame .dial b{font-size:1.05rem}body.ingame .dial small{display:none}body.ingame .dial .dmg{right:100%;top:0;font-size:1.3rem}
+body.ingame .pl .tsb{top:2px;left:2px;padding:0 6px;font-size:.7rem}
+body.ingame .pl .pow{grid-area:p;display:none;justify-content:flex-start;font-size:.7rem;text-align:left}body.ingame .pl .pow img{max-height:34px;width:auto}
+body.ingame .pl .own{grid-area:o;display:flex;flex-wrap:nowrap;justify-content:flex-start;gap:3px;width:100%;overflow-x:auto;overflow-y:hidden;align-items:flex-start}body.ingame .pl .own:has(img){min-height:46px}body.ingame .own img{width:32px;flex:none}body.ingame .own .mk{align-self:center}
+/* board, shop, action bar */
+body.ingame .arena .bd{grid-row:3;grid-column:1/-1;display:flex;min-height:0;margin:0;padding:0!important;background:none;border:0}
+body.ingame .bd svg{width:100%;height:100%;min-height:0}
+body.ingame .arena .mkt{grid-row:4;grid-column:1/-1;margin:0;gap:var(--g)}
+body.ingame .mkt .mw{flex:0 0 auto;width:min(calc((100vw - 5*var(--g) - env(safe-area-inset-left) - env(safe-area-inset-right))/3),calc(21dvh*200/277))}
+body.ingame .arena .mid>.card.bar:not(.over){grid-row:5;grid-column:1/-1;margin:0;padding:6px 8px;gap:4px;min-height:0!important;height:auto!important;max-height:44dvh;overflow:auto!important;justify-content:flex-start}
+body.ingame .ctl .say{min-height:2.5em;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 6px;font-size:.92rem;line-height:1.25}
+body.ingame .ctl .dice{flex-wrap:wrap;gap:2px!important;justify-content:center;min-height:46px;width:100%}body.ingame .ctl .die{flex:none;width:42px;height:46px}
+body.ingame .ctl .act,body.ingame .ctl .extra{width:100%;gap:6px;justify-content:center}
+body.ingame .ctl .act button{flex:1 1 40%;min-height:46px;font-size:1rem}body.ingame .ctl .act button.sm{flex:0 1 auto}body.ingame .ctl button.main{min-width:0}
+body.ingame .ctl .extra{max-height:84px;overflow-y:auto}body.ingame .ctl .extra button{min-height:38px;font-size:.85rem;padding:4px 10px}
+body.ingame .arena .mid>.card.bar:not(.over)>*{flex:none}body.ingame .bar.end{gap:8px}
+body.ingame .arena>.buzz{display:none}body.ingame .arena>.side{display:contents}body.ingame .arena .side>:not(.recap){display:none}
+body.ingame .arena .side>.recap{grid-row:3;grid-column:1/-1;align-self:start;z-index:2;pointer-events:none;margin:0;padding:3px 8px;font-size:.78rem;line-height:1.25;background:color-mix(in srgb,var(--cd) 92%,transparent)}
+/* sheets */
+body.ingame .arena[data-sh=log] #log,body.ingame .arena[data-sh=buzz]>.buzz,body.ingame .arena>.msh{display:block;position:fixed;z-index:40;left:0;right:0;bottom:0;top:var(--tp);margin:0;padding:10px calc(10px + env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) calc(10px + env(safe-area-inset-left));box-sizing:border-box;max-height:none;overflow:auto;overscroll-behavior:contain;border-radius:14px 14px 0 0;background:var(--cd);border:1px solid var(--bd);box-shadow:0 -8px 30px rgba(0,0,0,.45)}
+body.ingame .arena[data-sh=buzz]>.buzz{display:flex}body.ingame .arena[data-sh=buzz]>.buzz .bl{overflow:visible}
+body.ingame .arena[data-sh=log] #log{font-size:.95rem}
+.msh h3{margin:10px 0 4px;font-size:1rem}.msh h3:first-child{margin-top:0}.msh .pow{justify-content:flex-start;text-align:left;margin-bottom:6px}.msh .own{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.msh .own img{width:100%}.msh .out{margin-top:12px}
+@media (min-height:760px){body.ingame .pl .pow{display:flex}body.ingame .pl .own:has(img){min-height:50px}body.ingame .own img{width:36px}}
+@media (max-width:330px){body.ingame .ctl .dice{zoom:.78}}
+@media (max-height:620px) and (orientation:portrait){body.ingame .mkt .mw{width:min(calc((100vw - 5*var(--g) - env(safe-area-inset-left) - env(safe-area-inset-right))/3),calc(16dvh*200/277))}body.ingame .pl .own{display:none}body.ingame .ctl .say{min-height:1.4em}}
+@media (max-height:700px){body.ingame .mkt .mw{width:min(calc((100vw - 5*var(--g) - env(safe-area-inset-left) - env(safe-area-inset-right))/3),calc(18dvh*200/277))}}
+}
+@media (max-width:1099px) and (orientation:landscape){
+body.ingame .arena{--g:5px;--lc:clamp(150px,21vw,210px);--rc:clamp(220px,31vw,320px);--tp:0px;min-height:330px;grid-template-columns:var(--lc) minmax(0,1fr) var(--rc);grid-template-rows:repeat(6,minmax(0,1fr))}
+body.ingame .arena>.mtop{grid-column:3;grid-row:1}.mtop .mt{display:none}.mtop button{flex:1;padding:6px 4px}
+body.ingame .arena>.pl.mine{grid-column:1;grid-row:1/4}body.ingame .arena>.pl.theirs{grid-column:1;grid-row:4/7}
+body.ingame .arena>.pl{grid-template-columns:44px minmax(0,1fr);grid-template-areas:'f d' 'n n' 'r r' 'o o' 'p p'}body.ingame .pl .dial{justify-self:end}body.ingame .pl .pow{display:none}
+body.ingame .arena .bd{grid-column:2;grid-row:1/5}
+body.ingame .arena .mkt{grid-column:2;grid-row:5/7;height:100%;min-height:0}
+body.ingame .mkt .mw{width:auto;height:100%;aspect-ratio:200/277;max-width:calc((100% - 2*var(--g))/3)}body.ingame .mkt .mw .mc{height:100%}body.ingame .mkt .mc .ca{height:100%;aspect-ratio:auto;object-fit:fill}
+body.ingame .arena .mid>.card.bar:not(.over){grid-column:3;grid-row:2/7;max-height:none}
+body.ingame .arena .side>.recap{grid-column:2}
+body.ingame .ctl .dice{zoom:.85}body.ingame .ctl .act button{flex-basis:45%;min-height:42px;font-size:.92rem}
+@media (min-height:440px){body.ingame .pl .pow{display:flex}}
+@media (max-width:760px){body.ingame .ctl .dice{zoom:.72}}
+body.ingame .arena[data-sh=log] #log,body.ingame .arena[data-sh=buzz]>.buzz,body.ingame .arena>.msh{right:calc(var(--rc) + var(--g) + env(safe-area-inset-right));border-radius:0 14px 14px 0}
+}
+/* Tokyo Bay edition */
+.ed{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;padding:8px 12px}.ed .row{gap:6px}.ed .mk{flex:1 1 220px}
+.tb .card.bar.over{max-height:calc(100dvh - 16px);overflow-y:auto;box-sizing:border-box}.tb .card.bar.over .row{gap:4px}.tbd{padding:6px;min-height:0;overflow:hidden}@media (max-width:1099px){.tbb{min-height:0;overflow:hidden}}.tbb{position:relative;display:flex;flex-direction:column;gap:6px;width:100%;height:100%;min-height:200px;padding:0;gap:0;box-sizing:border-box;border-radius:12px;background:url(art/tokyobay/board.webp) center/100% 100%;color:#fff}.tbl{flex:1 1 0;min-height:0;display:flex;flex-direction:column;gap:2px;padding:6% 7% 6% 9.5%;box-sizing:border-box;position:relative}.tbn{font-size:.8rem;letter-spacing:1px;text-shadow:0 1px 3px #000,0 0 6px #000}.tbr{flex:1 1 0;min-height:0;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:2px}
+.tb .mc .bz{display:none}
+.tbs{position:relative;display:flex;align-items:center;justify-content:center;min-height:0;min-width:0;border-radius:8px}.tbs.mine{background:rgba(255,214,102,.08)}.tbs .tbt{display:block;max-width:100%;max-height:100%;height:100%;aspect-ratio:138/214;background-size:400% 100%;background-repeat:no-repeat}.tbs .tbt.flip{transform:scaleX(-1)}.tbs.st .tbt{aspect-ratio:173/214;background-size:200% 100%}.tbw{display:block;width:80%;height:55%;border:2px dashed rgba(255,255,255,.5);border-radius:10px;background:rgba(80,170,230,.25)}
+.mkr{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(70%,34px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:1rem;color:#fff;border:2px solid #fff;box-shadow:0 2px 8px #000;z-index:2}.mkr.g{background:#2b7fd0}.mkr.h{background:#d9482b}.tbi{position:absolute;right:12px;bottom:3px;font-size:.75rem;opacity:.9;text-shadow:0 1px 3px #000}
+.tbx{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;font-size:.75rem}.tbc{display:flex;justify-content:center;gap:2px;min-height:28px}.tbc .tbt{display:inline-block;width:20px;aspect-ratio:138/214;background-size:400% 100%;background-repeat:no-repeat}
+@media (max-width:1099px){body.ingame .pl .tbx,body.ingame .pl .tbc{display:none}body.ingame .msh .tbc,body.ingame .msh .pow{display:flex}}
 </style><script src="https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js"></script><script src="ice.js"></script></head><body><main id="app"></main>
 <script>
 const HV="<svg viewBox='-13 -20 26 34' style='height:1.15em;vertical-align:-.2em' role='img' aria-label='Destruction'><rect x='-11' y='-18' width='22' height='30' rx='3' fill='#e4482b' stroke='#fff' stroke-width='2'/><path fill='#ffd98a' d='M-6-12h5v5h-5zM1-12h5v5H1zM-6-4h5v5h-5zM1-4h5v5H1z'/></svg>";
@@ -130,7 +193,7 @@ const ART=[`<svg viewBox="0 0 200 160"><path d="M25 160C25 100 60 60 100 60C130 
 function up(i,f){if(!f)return;let r=new FileReader();r.onload=()=>{let im=new Image();im.onload=()=>{let s=Math.min(1,640/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);T[i].img=c.toDataURL('image/jpeg',.82);try{localStorage.setItem('ss_img_'+i,T[i].img)}catch(e){}menu()};im.src=r.result};r.readAsDataURL(f)}
 function rm(i){delete T[i].img;try{localStorage.removeItem('ss_img_'+i)}catch(e){}menu()}
 T.forEach((t,i)=>{try{let v=localStorage.getItem('ss_img_'+i);if(v)t.img=v}catch(e){}});
-function menu(){if(NET&&G&&G.over!=null)closeNet();if(!NET){STARTED=false;ME=0;LOC=0}document.body.className='';hidePeek();app.innerHTML=`<h1>Skyline Showdown</h1>${resumeBox()}<div class="top">${onlineBox()}${nameBox()}</div><p>Or play against the computer. Choose your monster:</p><div class="grid">`+T.map((t,i)=>`<button class="tc${t.img?' full':''}" style="background:${t.g};--r:${t.r}" onclick="start(${i})" aria-label="${t.n}"><div class="gl"></div><span class="hpb">${t.hp} ❤️</span><div class="em">${t.img?`<img src="${t.img}" alt="">`:ART[i]}</div>${SKY}<div class="nm">${t.n}</div><div class="in"></div></button>`).map((b,i)=>`<div class="pick">${b}<div class="cap">${T[i].p}</div></div>`).join('')+`</div><div class="foot"><details class="card"><summary><b>Use my own art</b></summary><p class="mk">Pick an image for any card. It is saved in this browser, so it will still be here next time.</p>`+T.map((t,i)=>`<p><label>${t.n}: <input type="file" accept="image/*" onchange="up(${i},this.files[0])"></label> <button onclick="rm(${i})">Remove</button></p>`).join('')+`</details>`+historyBox()+settingsBox()+rules()+`</div>`}
+function menu(){MSH='';if(NET&&G&&G.over!=null)closeNet();if(!NET){STARTED=false;ME=0;LOC=0}document.body.className='';hidePeek();const MS=ED.mon();app.innerHTML=`<h1>${ED.title}</h1>${resumeBox()}${edBox()}<div class="top">${onlineBox()}${nameBox()}</div><p>Or play against the computer. Choose your monster:</p><div class="grid">`+MS.map((t,i)=>`<button class="tc${t.img?' full':''}" style="background:${t.g};--r:${t.r}" onclick="start(${i})" aria-label="${t.n}"><div class="gl"></div><span class="hpb">${t.hp} ❤️</span><div class="em">${t.img?`<img src="${t.img}" alt="">`:ART[i]}</div>${SKY}<div class="nm">${t.n}</div><div class="in"></div></button>`).map((b,i)=>`<div class="pick">${b}<div class="cap">${MS[i].p}</div></div>`).join('')+`</div><div class="foot">${ED.id=='b'?'':`<details class="card"><summary><b>Use my own art</b></summary><p class="mk">Pick an image for any card. It is saved in this browser, so it will still be here next time.</p>`+T.map((t,i)=>`<p><label>${t.n}: <input type="file" accept="image/*" onchange="up(${i},this.files[0])"></label> <button onclick="rm(${i})">Remove</button></p>`).join('')+`</details>`}`+historyBox()+settingsBox()+(ED.id=='b'?rulesTB():rules())+`</div>`}
 function rules(){const p=t=>`<p>${t}</p>`;return `<details class="card"><summary><b>How to play</b></summary>`+[
 `<b>Win</b> in any of these ways, at any moment: your Rival has 0 ❤️, a marker reaches the Victory space on your side, or both markers are in the Spotlight Zone (the 3 burst spaces) on your side.`,
 `<b>1. Roll</b> 6 dice up to 3 times. Tap dice to hold them. The very first turn uses 5 dice. Before your first roll you can spend dice tokens ${DT} (you hold up to 2) for extra dice, 8 dice at most.`,
@@ -141,8 +204,8 @@ function rules(){const p=t=>`<p>${t}</p>`;return `<details class="card"><summary
 `<b>Cards:</b> Keep cards stay and work from then on, Discard cards work once. Point at a card to enlarge it and click a shop card to buy it. On a touch screen, tap to enlarge, then tap the big card to buy.`].map(p).join('')+`</details>`}
 function mkDeck(){let d=[];for(let k=0;k<1;k++)C.forEach((c,i)=>d.push(i));return sh(d)}
 function draw(no=[]){if(!G.deck.length){const used=[...G.keep[0],...G.keep[1]].map(n=>C.findIndex(c=>c[0]==n)).concat(G.mkt,no);G.deck=sh(C.map((c,i)=>i).filter(i=>!used.includes(i)))}return G.deck.pop()}
-function start(me){closeNet();ME=0;LOC=0;STARTED=false;DISC=null;clearInterval(RCT);RS=(Math.random()*4294967296)>>>0;let o=(me+1+R(T.length-1))%T.length;startWith(me,o)}
-function startWith(me,o){G={t:[me,o],hp:[T[me].hp,T[o].hp],mx:[T[me].hp,T[o].hp],en:[0,1],pos:{g:0,h:0},keep:[[],[]],cur:0,dice:[],hold:[],rolls:0,ph:'roll',deck:mkDeck(),mkt:[],log:[],over:null,bought:false,first:true,dt:[0,0],xd:0,dna:[false,false],kn:0,clawT:[0,0],tbU:false,bz:[],bzn:0,tok:{g:{},h:{}},W:{g:[7,7],h:[7,7]},place:null,uo:[false,false]};
+function start(me){closeNet();ME=0;LOC=0;STARTED=false;DISC=null;clearInterval(RCT);RS=(Math.random()*4294967296)>>>0;const L=ED.mon().length;let o=(me+1+R(L-1))%L;startWith(me,o,ED.id=='b'?'b':undefined)}
+function startWith(me,o,ed){if(ed==='b')return tbStartWith(me,o);G={t:[me,o],hp:[T[me].hp,T[o].hp],mx:[T[me].hp,T[o].hp],en:[0,1],pos:{g:0,h:0},keep:[[],[]],cur:0,dice:[],hold:[],rolls:0,ph:'roll',deck:mkDeck(),mkt:[],log:[],over:null,bought:false,first:true,dt:[0,0],xd:0,dna:[false,false],kn:0,clawT:[0,0],tbU:false,bz:[],bzn:0,tok:{g:{},h:{}},W:{g:[7,7],h:[7,7]},place:null,uo:[false,false]};
 if(R(2)){G.cur=1;G.en=[1,0]}G.mkt=[draw(),draw(),draw()];lg(`${T[me].n} vs ${T[o].n}. ${nm(G.cur)} goes first.`);
 beginTurn()}
 const maxR=p=>3+(has(p,'Giant Brain')?1:0),penalty=p=>(G.dom&&G.dom[p]?G.keep[p].length:0)+(G.ts&&G.ts[p]?1:0),
@@ -158,7 +221,7 @@ function later(f,ms){const g=G;setTimeout(()=>{if(G===g)f()},ms)}
 function sumTurn(s){return {p:s.p,hp:[G.hp[0]-s.hp[0],G.hp[1]-s.hp[1]],g:G.pos.g-s.g,h:G.pos.h-s.h,buy:s.buy,lost:[0,1].map(q=>s.keep[q].filter(n=>!G.keep[q].includes(n)))}}
 function recapText(r){const t=r.p,me=1-t,d=t?-1:1,a=[];if(r.hp[me]<0)a.push(`you took ${-r.hp[me]} damage`);if(r.hp[me]>0)a.push(`you healed ${r.hp[me]}`);if(r.hp[t]>0)a.push(`healed ${r.hp[t]}`);if(r.hp[t]<0)a.push(`lost ${-r.hp[t]} ❤️`);if(r.g*d>0)a.push(`Fame +${r.g*d}`);if(r.h*d>0)a.push(`Destruction +${r.h*d}`);if(r.buy.length)a.push('bought '+r.buy.join(', '));if(r.lost[me].length)a.push('you lost '+r.lost[me].join(', '));return `<div class="recap"><b>${nm(t)}'s turn:</b> ${a.join(' · ')||'nothing changed'}</div>`}
 // The first roll is automatic unless the player has a choice to make before it.
-function preRoll(p){return canSdt(p)?'Spend a dice token or roll':G.dom&&G.dom[p]&&G.keep[p].length?'Discard a card (Dominate) or roll':G.labA&&G.mkt.some((k,i)=>G.en[p]>=cost(i)&&!owns(p,C[k][0]))?'Buy a card (Made in a Lab) or roll':dnaOffer(p)?'Exchange Unstable DNA or roll':G.tsl?'Choose a card to discard (Tesla Impulse)':''}
+function preRoll(p){if(G.ed)return tbPreRoll(p);return canSdt(p)?'Spend a dice token or roll':G.dom&&G.dom[p]&&G.keep[p].length?'Discard a card (Dominate) or roll':G.labA&&G.mkt.some((k,i)=>G.en[p]>=cost(i)&&!owns(p,C[k][0]))?'Buy a card (Made in a Lab) or roll':dnaOffer(p)?'Exchange Unstable DNA or roll':G.tsl?'Choose a card to discard (Tesla Impulse)':''}
 function dnaOffer(p){return !!(G.dna&&G.dna[p])&&G.keep[p].includes('Unstable DNA')&&G.keep[1-p].some(n=>!owns(p,n))}
 let AUTO=null;function canAuto(){return !!G&&G.over==null&&!DISC&&G.cur===LOC&&G.ph=='roll'&&!G.rolls&&!G.place&&!preRoll(LOC)}
 function autoRoll(){if(!AUTO&&canAuto())AUTO=setTimeout(()=>{AUTO=null;if(canAuto())roll()},500)}
@@ -180,8 +243,8 @@ rec=(P,a,l)=>{for(let i=0;i<a.length;i++){if(a.findIndex(q=>q[0]==a[i][0]&&q[1]=
 for(let j=0;j<=k;j++){const a=[['g',g],['h',h],...Array(j).fill(['g',1]),...Array(k-j).fill(['h',1])].filter(q=>q[1]>0),r=rec(G.pos,a,[]);if(r)return r}return null}
 function best(p){let s=p?-1:1;return G.pos.g*s>=G.pos.h*s?'g':'h'}
 function doRoll(){playRoll();let p=G.cur;G.labA=false;if(!G.rolls){let n=nDice(p);if(G.dom)G.dom[p]=false;if(G.ts)G.ts[p]=0;G.dice=Array.from({length:n},()=>R(6));G.hold=G.dice.map(()=>false)}else G.dice=G.dice.map((d,i)=>G.hold[i]?d:R(6));G.rolls++;RLG=G.dice.map((_,i)=>!G.hold[i]);if(G.dice.length==6&&G.dice.every(d=>d===G.dice[0]))setTimeout(()=>playRare(G.dice[0]),650);draw_();clearTimeout(RLT);RLT=setTimeout(()=>{RLG=null;draw_()},650)}
-function roll(){if(G.cur!==ME||G.ph!='roll'||G.place||G.tsl||G.tbPick||G.rolls>=maxR(ME)||G.rolls&&G.hold.every(x=>x)||G.over!=null)return;doRoll()}
-const canTog=i=>G.cur===ME&&G.over==null&&G.ph=='roll'&&G.rolls>0&&i<G.dice.length&&(G.tbPick||G.rolls<maxR(ME)||has(ME,'In the Shadows')&&G.dice[i]==3);
+function roll(){if(G.ed)return tbRoll();if(G.cur!==ME||G.ph!='roll'||G.place||G.tsl||G.tbPick||G.rolls>=maxR(ME)||G.rolls&&G.hold.every(x=>x)||G.over!=null)return;doRoll()}
+const canTog=i=>G.ed?tbCanTog(i):G.cur===ME&&G.over==null&&G.ph=='roll'&&G.rolls>0&&i<G.dice.length&&(G.tbPick||G.rolls<maxR(ME)||has(ME,'In the Shadows')&&G.dice[i]==3);
 function tog(i){if(!canTog(i))return;G.hold[i]=!G.hold[i];draw_()}
 const wild=n=>n>1?Math.ceil(n/2):0;
 function aiPick(p,c){let o=1-p,x=wild(c[5]);
@@ -202,7 +265,7 @@ function rollFx(p,c){const o=1-p,n=Math.floor(c[5]/3);if(has(p,'Signature Move')
 // Superconductor: the Rival of p may copy the energy p gained from resolving dice.
 function scOffer(p,e0){const o=1-p,got=G.en[p]-e0;if(got<=0||G.over!=null||!has(o,'Superconductor'))return;if(!NET&&o===1)scTake(o,got);else G.scP={n:got,o}}
 function scTake(o,n){G.keep[o].splice(G.keep[o].indexOf('Superconductor'),1);tg('Superconductor',()=>enr(o,n))}
-function resolve(pick){const p=G.cur,o=1-p,t=G.t[p];if(G.over!=null||!G.rolls||G.place||G.tsl||G.tbPick||G.ph!=(pick===undefined?'roll':'pick'))return;
+function resolve(pick){if(G.ed)return tbResolveA();const p=G.cur,o=1-p,t=G.t[p];if(G.over!=null||!G.rolls||G.place||G.tsl||G.tbPick||G.ph!=(pick===undefined?'roll':'pick'))return;
 const c=count(G.dice),L0=G.log.length,s=[];
 if(t==5&&c[5]>1&&pick===undefined&&(p===ME||NET)){let m=SPK(c[5]);G.spk={modes:m,mode:m.length==1?0:-1,got:[]};G.ph='pick';draw_();return}
 // Symbols added to the Roll come first, so the cards below can count them.
@@ -263,7 +326,7 @@ function skipTok(){const pl=G.place;if(!pl||!pl.u||!pl.card||G.cur!==ME||G.over!
 let PV=null,PVF=false;
 function pvTap(m,slot){const pl=G.place;if(!pl||G.cur!==ME)return;const span=BT[pl.id][0],want=ME?slot-span+1:slot,l=spots(pl).filter(q=>q.m==m&&slot>=q.s&&slot<q.s+span).sort((a,b)=>Math.abs(a.s-want)-Math.abs(b.s-want));if(!l.length)return;if(PV&&PV.u===pl&&PV.m==m&&PV.s==l[0].s){put(m,PV.s,PVF);return}PV={u:pl,m,s:l[0].s};draw_()}
 function pvFlip(){PVF=!PVF;draw_()}
-function sdt(){if(G.cur!==ME||!canSdt(ME))return;G.dt[ME]--;G.xd++;draw_()}
+function sdt(){if(G.ed)return tbSdt();if(G.cur!==ME||!canSdt(ME))return;G.dt[ME]--;G.xd++;draw_()}
 // The AI is seat 1 and moves toward the negative end: it wants bonuses just ahead of it, longer track on your side and shorter on its own.
 function aiSpot(pl){const[span,c]=BT[pl.id],want=c.length>span?1:c.length<span?-1:0,sc=q=>{const mid=q.s+(span-1)/2,d=(cellAt(q.m,G.pos[q.m]).slot||0)-mid;return (want?(mid*want>0?100:0):0)+(d>0?20-d:-Math.abs(d))+(q.m==best(1)?5:0)};return spots(pl).sort((a,b)=>sc(b)-sc(a))[0]}
 function aiPlace(pl){const q=aiSpot(pl);if(!q)return;setTok(pl,q.m,q.s,false);lg(`${rivName()} placed ${tokName(pl)}`);check()}
@@ -272,7 +335,7 @@ const CAP={'Adrenaline Augment':['⚡','#8a2a0f','#ff9a3d'],'Sharp Claws':['🗡
 function cimg(n){if(CARD_IMG[n])return `<img class='ca' src='${CARD_IMG[n]}' alt=''>`;let [e,a,b]=CAP[n]||['❓','#444','#888'],id='cg'+n.replace(/\W/g,'');return `<svg class='ca' viewBox='0 0 200 80' preserveAspectRatio='xMidYMid slice'><defs><linearGradient id='${id}' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='${a}'/><stop offset='1' stop-color='${b}'/></linearGradient></defs><rect width='200' height='80' fill='url(#${id})'/><circle cx='100' cy='38' r='34' fill='#fff' opacity='.25'/><path d='M0 80V62h18V50h16v14h14V56h18V44h14v22h16V58h20V48h16v20h18V56h16v24z' fill='#000' opacity='.3'/><g fill='#fff' opacity='.7'><circle cx='24' cy='16' r='2'/><circle cx='170' cy='22' r='2.5'/><circle cx='150' cy='10' r='1.5'/><circle cx='46' cy='34' r='1.5'/></g><text x='100' y='56' text-anchor='middle' font-size='44'>${e}</text></svg>`}
 function cost(i){let k=C[G.mkt[i]],b=Math.max(0,k[1]-(i==2?1:0));if(G.labA)b=Math.max(1,b-1);return b}
 function slide(i){const k=G.mkt.splice(i,1);G.mkt.unshift(draw(k))}
-function buy(i,p=G.cur){let k=C[G.mkt[i]],c=cost(i);if(!inBuy()||p!==G.cur||G.en[p]<c||owns(p,k[0]))return;G.en[p]-=c;G.bought=true;G.labA=false;let n=k[0];slide(i);if(G.snap&&G.snap.p===p)G.snap.buy.push(`${n} (${c}⚡)`);lg(`${nm(p)} bought ${n} (${c}⚡)`);buyFx(p,n,c);const id=BZ[n];if(!id){cardFx(p,n);return}const t=G.bz.find(t=>t.id==id),pl={id,card:n,u:t&&t.u};if(t&&markerOn(t.m,t.s,BT[id][0])||!spots(pl).length)cardFx(p,n);else if(!NET&&p){if(!t)aiPlace(pl);cardFx(p,n)}else{G.place=pl;draw_()}}
+function buy(i,p=G.cur){if(G.ed)return tbBuy(i,p);let k=C[G.mkt[i]],c=cost(i);if(!inBuy()||p!==G.cur||G.en[p]<c||owns(p,k[0]))return;G.en[p]-=c;G.bought=true;G.labA=false;let n=k[0];slide(i);if(G.snap&&G.snap.p===p)G.snap.buy.push(`${n} (${c}⚡)`);lg(`${nm(p)} bought ${n} (${c}⚡)`);buyFx(p,n,c);const id=BZ[n];if(!id){cardFx(p,n);return}const t=G.bz.find(t=>t.id==id),pl={id,card:n,u:t&&t.u};if(t&&markerOn(t.m,t.s,BT[id][0])||!spots(pl).length)cardFx(p,n);else if(!NET&&p){if(!t)aiPlace(pl);cardFx(p,n)}else{G.place=pl;draw_()}}
 function cardFx(p,n){const k=C.find(c=>c[0]==n);BUYLOG++;try{
 if(has(p,'Breaking News'))tg('Breaking News',()=>pull(p,'g',1));if(k[2]){G.keep[p].push(n);if(n=='Natural Selection'){enr(p,4);heal(p,4)}}else{let o=1-p;if(n=='Kaijutsu'){pull(p,'h',1);hurt(o,2,0)}if(n=='Operation Media'){let h=(G.clawT&&G.clawT[p])||0;if(h)pull(p,'g',h);else lg('Operation Media: no Smash resolved this turn, so no Fame')}if(n=='Sack the Stadium'){pull(p,'h',2);pull(p,'g',2)}if(n=='Seismic Test')pull(p,'h',2);if(n=='Snack Time')heal(p,3);if(n=="The Party's Over!")for(const m of['g','h'])for(let q=0;q<2;q++){if(G.pos[m]*(q?-1:1)>0&&inZ(m,G.pos[m]))hurt(q,4,0)}if(n=='Tesla Impulse'){G.en[p]+=2;lg(`${nm(p)} gains 2⚡`);let v=1-p;if(!G.keep[v].length)lg(`Tesla Impulse: ${nm(v)} has no Keep card to discard`);else if(!NET&&p==1){let x=G.keep[ME].splice(R(G.keep[ME].length),1)[0];lg(`${nm(v)} discards ${x} (Tesla Impulse)`)}else G.tsl=true}if(n=='Thermonuclear Cooking'){pull(p,'h',1);heal(p,2);enr(p,2)}if(n=='Too Cute')hurt(o,2,0);if(n=='Photoshoot')pull(p,'g',1);if(n=='Monumental'){pull(p,'h',1);pull(p,'g',1)}if(n=='Monster Coaster')pull(p,'h',3);if(n=='Moment of Respite'){heal(p,2);dtok(p,1)}if(n=='Frenzy'){G.fz=p;lg(`Frenzy: ${nm(p)} takes another turn after this one`)}if(n=='Energize'){enr(p,8);dtok(p,2)}if(n=='Dominate'){G.dom=G.dom||[false,false];G.dom[1-p]=true;lg(`Dominate: ${nm(1-p)} rolls 1 less die for each Keep card on their next turn`)}if(n=="Cannonball!"){pull(p,'g',1);hurt(o,1,0);enr(p,4)}if(n=='Jets Scrambled'){hurt(p,5,0);hurt(o,5,0)}if(n=="Hors D'Oeuvres"){hurt(p,3,0);pull(p,'h',2)}}}finally{BUYLOG--}draw_()}
 function tbStart(){if(G.cur!==ME||G.tbPick||G.ph!='roll'||!G.rolls||G.tbU||!has(ME,'Titanic Batteries')||G.dice.length<2||G.dt[ME]>=2||G.over!=null)return;G.tbPick=true;G.tbH=G.hold;G.hold=G.dice.map(()=>false);draw_()}
@@ -288,8 +351,8 @@ function kingMove(){if(G.cur!==ME||G.ph!='buy'||G.over!=null||G.place||!G.kn||kc
 function kpick(m,i){if(!G.kmv||G.cur!==ME)return;const c=cellAt(m,i);if(!c||!c.t||c.t.id!='k'+ME||G.pos[m]==i)return;retok(()=>{G.bz=G.bz.filter(t=>t.u!==c.u)});G.kmv=false;G.place={id:'k'+ME};lg(nm(ME)+' picks up a King Buzz token');draw_()}
 function aiKing(){if(kc(1)>=2)return;const pl={id:'k1'},m=best(0),c=cellAt(m,G.pos[m]+1),q=c&&!c.t&&canPut(m,c.slot,pl)?{m,s:c.slot}:spots(pl).find(q=>q.m==m)||spots(pl)[0];if(q){setTok(pl,q.m,q.s);lg(rivName()+' places a King Buzz token')}}
 function amkt(i,p=ME){if(!inBuy()||G.cur!=p||!has(p,'Alien Metabolism')||(G.amU&&G.amU[p]))return;G.amU=G.amU||[false,false];G.amU[p]=true;lg(nm(p)+' discards '+C[G.mkt[i]][0]+' from the market (Alien Metabolism)');slide(i);draw_()}
-function refresh(p=G.cur){if(!inBuy()||G.ph!='buy'||G.en[p]<2)return;G.en[p]-=2;const n=[];for(let i=0;i<3;i++)n.push(draw(n));G.mkt=n;lg(`${nm(p)} refreshed the market`);draw_()}
-function end(){const p=G.cur;if(!inBuy()||G.ph!='buy')return;if(!G.bought){G.en[p]++;lg(`${nm(p)} gains 1⚡`)}if(has(p,'Electrical Aura'))tg('Electrical Aura',()=>pull(p,'h',Math.floor(G.en[p]/7)));if(G.over==null)next(p);else draw_()}
+function refresh(p=G.cur){if(G.ed)return tbRefresh(p);if(!inBuy()||G.ph!='buy'||G.en[p]<2)return;G.en[p]-=2;const n=[];for(let i=0;i<3;i++)n.push(draw(n));G.mkt=n;lg(`${nm(p)} refreshed the market`);draw_()}
+function end(){if(G.ed)return tbEnd();const p=G.cur;if(!inBuy()||G.ph!='buy')return;if(!G.bought){G.en[p]++;lg(`${nm(p)} gains 1⚡`)}if(has(p,'Electrical Aura'))tg('Electrical Aura',()=>pull(p,'h',Math.floor(G.en[p]/7)));if(G.over==null)next(p);else draw_()}
 // Pass the dice. Also used on its own when Hibernation ends the turn immediately.
 function next(p){G.tkn=[0,0];if(G.dom)G.dom[p]=false;if(G.ts)G.ts[p]=0;if(G.dna)G.dna[p]=false;G.kn=0;G.kmv=false;G.first=false;if(G.fz===p){G.fz=null;beginTurn();return}if(G.snap)G.recap=sumTurn(G.snap);G.cur=1-p;beginTurn()}
 function ai(){if(G.over!=null||G.cur!=1)return;if(G.ph=='hib'){if(G.hp[1]<=G.mx[1]-6)hibSleep(1);else{hibDiscard(1);later(ai,400)}return}while(canSdt(1)){G.dt[1]--;G.xd++}let step=()=>{if(G.over!=null)return;doRoll();if(has(1,'In the Shadows'))shRoll(1);if(G.rolls<maxR(1)&&G.dice.length){let c=count(G.dice),t=G.t[1],w=[c[0],G.hp[1]<6?c[1]*1.5:0,.4*c[2],c[3]*(c[3]>=2?2:1),c[4]*(c[4]>=2?2:1),c[5]*(t==1||t==5||(t==4&&G.dt[1]<2)?.7:.5)];let b=w.indexOf(Math.max(...w));G.hold=G.dice.map(d=>d==b);draw_();later(step,650)}else{if(has(1,'Rebooting')&&count(G.dice)[0]<4)reb(1);else resolve();later(shop,700)}};step()}
@@ -314,18 +377,20 @@ p.forEach(([x,y],k)=>{const b=c[k].b;o+=`<circle cx='${x}' cy='${y}' r='17' fill
 let f,r=13;if(n==1)f=[p[0][0],p[0][1]-25];else if(n==2){f=mid(p[0],p[1]);if(n<span)r=16}else if(n>span){f=mid(p[0],p[2]);f[1]+=18}else{const e=mid(p[0],p[2]);f=[p[1][0]+(e[0]-p[1][0])*.95,p[1][1]+(e[1]-p[1][1])*.95]}
 return o+`<image href='art/buzz/${king?'king':t.id}-face.png' x='${f[0]-r}' y='${f[1]-r}' width='${2*r}' height='${2*r}'/></g>`};
 const now=performance.now();if(LPOS&&LPOS.G===G)for(const m of['g','h'])if(LPOS[m]!==G.pos[m])MVA[m]={from:LPOS[m],t:now,G};LPOS={G:G,g:G.pos.g,h:G.pos.h};let top='';const mkShape=(m,x,y)=>m=='g'?`<polygon points='${x-12},${y+8} ${x-12},${y-8} ${x},${y-20} ${x+12},${y-8} ${x+12},${y+8} ${x},${y+14}' fill='#4db3f0' stroke='#fff' stroke-width='2'/><text x='${x}' y='${y+4}' text-anchor='middle' font-size='14' fill='#fff'>★</text>`:`<rect x='${x-11}' y='${y-18}' width='22' height='30' rx='3' fill='#e4482b' stroke='#fff' stroke-width='2'/><rect x='${x-6}' y='${y-12}' width='5' height='5' fill='#ffd98a'/><rect x='${x+1}' y='${y-12}' width='5' height='5' fill='#ffd98a'/><rect x='${x-6}' y='${y-4}' width='5' height='5' fill='#ffd98a'/><rect x='${x+1}' y='${y-4}' width='5' height='5' fill='#ffd98a'/>`;
+const s0=s.length;let hit='';
 for(const m of ['g','h']){let W=G.W[m],gl=m=='g'?'#e6f8ff':'#ffd9b8',ac=m=='g'?'#27a59e':'#e0432f',cy=m=='g'?99:299;
 let x1=xs(W[0]-3),x2=xs(-(W[1]-3));
 const L=cells(m),pl=G.place&&G.cur===LOC?G.place:null,free=pl?spots(pl).filter(q=>q.m==m):[],span=pl?BT[pl.id][0]:0;
 for(const t of G.bz)if(t.m==m)s+=tokArt(m,t);
 for(let i=-W[1];i<=W[0];i++){const c=L[i+W[1]],[x,y]=xy(m,c),k=Math.abs(c.slot),v=i==W[0]||i==-W[1],pk=pl&&c.slot!=null&&(!c.t||c.u===pl.u)&&free.some(q=>c.slot>=q.s&&c.slot<q.s+span),mine=!pl&&G.kmv&&G.cur===LOC&&c.t&&c.t.id=='k'+ME&&G.pos[m]!=i,up=m=='g'?k%2:!(k%2),tap=pk?` style='cursor:pointer' onclick="pvTap('${m}',${c.slot})"`:mine?` style='cursor:pointer' onclick="kpick('${m}',${i})"`:'';
-if(c.t){if(v)s+=`<circle cx='${x}' cy='${y}' r='20' fill='none' stroke='#ffd43b' stroke-width='4' style='pointer-events:none'/>`;if(tap)s+=`<circle cx='${x}' cy='${y}' r='19' fill='#fff' fill-opacity='0' stroke='#ff4d8d' stroke-width='4' stroke-dasharray='5 3'${tap}/>`}
-else{if(v)s+=`<circle cx='${x}' cy='${y}' r='30' fill='#ffd43b' filter='url(#gw)' opacity='.8'/>`;
+if(c.t){if(v)s+=`<circle cx='${x}' cy='${y}' r='20' fill='none' stroke='#ffd43b' stroke-width='4' style='pointer-events:none'/>`;if(tap){hit+=`<circle cx='${x}' cy='${y}' r='30' fill='#fff' fill-opacity='0'${tap}/>`;s+=`<circle cx='${x}' cy='${y}' r='19' fill='#fff' fill-opacity='0' stroke='#ff4d8d' stroke-width='4' stroke-dasharray='5 3'style='pointer-events:none'/>`}}
+else{if(v)s+=`<circle cx='${x}' cy='${y}' r='30' fill='#ffd43b' filter='url(#gw)' opacity='.8' style='pointer-events:none'/>`;
 if(up&&!v)s+=`<polygon points='${x-8},${y+16} ${x+8},${y+16} ${x},${y+27}' fill='${ac}'/>`;
-s+=`<circle cx='${x}' cy='${y}' r='${v?20:17}' fill='${gl}' fill-opacity='.55' stroke='${pk?'#ff4d8d':v?'#ffd43b':ac}' stroke-width='4'${pk?" stroke-dasharray='5 3'":''}${tap}/><circle cx='${x}' cy='${y}' r='${v?14:11}' fill='none' stroke='#fff' stroke-width='2' stroke-opacity='.8' style='pointer-events:none'/>`}
+if(tap)hit+=`<circle cx='${x}' cy='${y}' r='30' fill='#fff' fill-opacity='0'${tap}/>`;s+=`<circle cx='${x}' cy='${y}' r='${v?20:17}' fill='${gl}' fill-opacity='.55' stroke='${pk?'#ff4d8d':v?'#ffd43b':ac}' stroke-width='4'${pk?" stroke-dasharray='5 3'":''}${tap?" style='pointer-events:none'":''}/><circle cx='${x}' cy='${y}' r='${v?14:11}' fill='none' stroke='#fff' stroke-width='2' stroke-opacity='.8' style='pointer-events:none'/>`}
 const a=MVA[m],live=a&&a.G===G&&now-a.t<1500,age=live?Math.round(now-a.t):0;
 if(G.pos[m]==i){if(live){const[fx_,fy]=xy(m,L[a.from+W[1]]||c);top+=`<g class='mv' style='pointer-events:none;--dx:${fx_-x}px;--dy:${fy-y}px;animation-delay:-${age}ms'>${mkShape(m,x,y)}</g>`}else top+=`<g style='pointer-events:none'>${mkShape(m,x,y)}</g>`}
 if(live&&a.from===i)s+=`<g class='ghost' style='pointer-events:none;animation-delay:-${age}ms'>${mkShape(m,x,y)}</g>`;}}
+s=s.slice(0,s0)+hit+s.slice(s0);
 if(G.place&&G.cur===LOC&&PV&&PV.u===G.place)s+=tokArt(PV.m,tokAt(G.place,PV.m,PV.s,PVF),true);
 s+=top;
 s+=`<text x='350' y='24' fill='#fff' font-size='13' text-anchor='middle' font-weight='700'>★ FAME</text><text x='350' y='392' fill='#fff' font-size='13' text-anchor='middle' font-weight='700'>DESTRUCTION</text></svg>`;return s}
@@ -362,7 +427,7 @@ function clean(v){return (v||'').replace(/[<>&"'`]/g,'').trim().slice(0,14)}func
 function nameBox(){return `<details class="card" open><summary><b>Players</b> <span class="mk">${myName()} vs ${rivName()}</span></summary><div class="row"><label>Your name <input id="pn" maxlength="14" value="${clean(myName())}" onchange="setNames()"></label><label>Rival name (offline) <input id="rn" maxlength="14" value="${clean(savedRival())}" onchange="setNames()"></label></div></details>`}
 function setNames(){let a=document.getElementById('pn'),b=document.getElementById('rn');if(a)localStorage.setItem('ss_name',clean(a.value)||'You');if(b)localStorage.setItem('ss_rival',clean(b.value)||'Rival');if(NET&&NET.send)NET.send({t:'name',n:myName()});if(STARTED)draw_();else if(NET)lobbyDraw();else menu()}
 function histList(){try{return JSON.parse(localStorage.getItem('ss_hist')||'[]')}catch(e){return []}}
-function recMatch(won){try{let h=histList();h.unshift({d:new Date().toLocaleString('en-GB',{dateStyle:'short',timeStyle:'short'}),m:NET?'Online':'Offline',me:T[G.t[ME]].n,riv:T[G.t[1-ME]].n,w:!!won});localStorage.setItem('ss_hist',JSON.stringify(h.slice(0,200)))}catch(e){}}
+function recMatch(won){try{let h=histList();h.unshift({d:new Date().toLocaleString('en-GB',{dateStyle:'short',timeStyle:'short'}),m:NET?'Online':'Offline',me:(G.ed?TBM:T)[G.t[ME]].n,riv:(G.ed?TBM:T)[G.t[1-ME]].n,e:G.ed||'c',w:!!won});localStorage.setItem('ss_hist',JSON.stringify(h.slice(0,200)))}catch(e){}}
 function clearHist(){if(confirm('Clear your match history on this device?')){localStorage.removeItem('ss_hist');menu()}}
 function historyBox(){let h=histList(),w=h.filter(x=>x.w).length;let rows=h.slice(0,20).map(x=>`<tr><td>${x.d}</td><td>${x.m}</td><td>${x.me} vs ${x.riv}</td><td><b>${x.w?'Win':'Loss'}</b></td></tr>`).join('');return `<details class="card"><summary><b>Match history</b> <span class="mk">${h.length?`${w} W · ${h.length-w} L`:'no games yet'}</span></summary>${h.length?`<table style="width:100%;font-size:.9rem;border-collapse:collapse"><tr><th align="left">Date</th><th align="left">Mode</th><th align="left">Monsters</th><th align="left">Result</th></tr>${rows}</table><div class="row"><button onclick="clearHist()">Clear history</button></div>`:'<p class="mk">Finish a game to see it here.</p>'}</details>`}
 function settingsBox(){return `<details class="card"><summary><b>Sound</b></summary><p>Sound effects <input type="range" min="0" max="100" value="${Math.round(vol('sfx')*100)}" oninput="setVol('sfx',this.value)"></p><p>Music <input type="range" min="0" max="100" value="${Math.round(vol('music')*100)}" oninput="setVol('music',this.value)"></p></details>`}
@@ -371,15 +436,20 @@ function playEnd(won){try{const A=ac();const notes=won?[523,659,784,1047]:[392,3
 let WBUY=false,BTIMER=null,RDY=0,RLG=null,RLT=null,LPOS=null,RNAME=null,DISC=null,RCT=null,NETCONN=null,REJ=0,RTICK=0;
 function readyState(){let on=!!(G&&G.cur==ME&&G.ph=='buy'&&G.over==null);if(on&&!WBUY){clearInterval(BTIMER);RDY=0;BTIMER=setInterval(()=>{if(!RDY){RDY=1;draw_()}},3000)}if(!on){clearInterval(BTIMER);BTIMER=null;RDY=0}WBUY=on;return RDY}
 let ENDC=false,PK=null,LPT='mouse',MKK='',MKT=-1e9;
-const canBuy=i=>G.cur===ME&&inBuy()&&G.en[ME]>=cost(i)&&!owns(ME,C[G.mkt[i]][0]);
+const canBuy=i=>G.ed?G.cur===ME&&tbCanBuy(i,ME):G.cur===ME&&inBuy()&&G.en[ME]>=cost(i)&&!owns(ME,C[G.mkt[i]][0]);
 function recapNow(){if(G.over!=null)return G.over!==LOC&&G.snap&&G.snap.p!==LOC?recapText(sumTurn(G.snap)):'';return G.recap&&G.recap.p!==LOC&&G.cur===LOC&&(G.ph=='hib'||G.ph=='roll'&&G.rolls<=1&&!G.hold.some(x=>x))?recapText(G.recap):''}
 // One click buys. On touch a tap only enlarges the card (shopClick ignores it); tapping the big card buys.
 // Just after the shop changes, clicks are ignored so a double click does not also buy the card that slid in.
 function shopClick(i,big){if(LPT=='touch'&&!big||performance.now()-MKT<500||!canBuy(i))return;hidePeek();buy(i)}
 function askEnd(){if(G.kn>0&&!ENDC){ENDC=true;draw_();return}ENDC=false;end()}
 function cancelEnd(){ENDC=false;draw_()}
+// Phones: the log, the owned cards, the Buzz tokens and the menu open as a sheet over the board; the tab bar stays visible. CSS shows all this below 1100px only.
+let MSH='';
+function msh(k){MSH=MSH===k?'':k;hidePeek();draw_()}
+function mtop(){return `<div class="mtop"><b class="mt">${G.ed?ED.title:'Skyline Showdown'}</b>${[['cards','Cards'],['log','Log']].concat(G.ed?[]:[['buzz','Buzz']],[['menu','Menu']]).map(([k,l])=>`<button class="${MSH===k?'p':''}" onclick="msh('${k}')">${l}${k=='cards'&&(G.keep[0].length||G.keep[1].length)?` <small>${G.keep[ME].length}·${G.keep[1-ME].length}</small>`:''}</button>`).join('')}</div>`}
+function mSheet(){if(MSH=='menu')return `<div class="msh">${settingsBox()}${G.ed?rulesTB():rules()}<p><button onclick="quitGame()">Leave game</button></p></div>`;if(MSH!='cards')return '';return `<div class="msh">${[ME,1-ME].map(p=>`<h3><span class="who ${p==LOC?'me':''}">${nm(p)}</span> ${(G.ed?TBM:T)[G.t[p]].n}</h3><div class="pow">${(G.ed?TBM:T)[G.t[p]].p}</div>${G.ed?`<div class="pow">${tbPow(p)}</div><div class="tbc">${G.cap[p].map(t=>tbTileDiv(t)).join('')||'<small class="mk">No captured tiles</small>'}</div>`:''}<div class="own">${G.keep[p].map((n,i)=>(G.ed?kimgB:kimg)(n,'s'+p+'-'+i)).join('')||'<small class="mk">No cards</small>'}</div>`).join('')}</div>`}
 function hidePeek(){PK=null;const d=document.getElementById('peek');if(d)d.remove()}
-function showPeek(img,sel){hidePeek();const d=document.createElement('div'),r=img.getBoundingClientRect(),h=Math.min(innerHeight-16,Math.max(240,Math.min(300,r.height*1.5))),w=h*200/277,shop=!!img.closest('.mkt');d.id='peek';d.innerHTML=`<img src="${img.getAttribute('src')}" alt="">`;if(shop)d.className='go';d.style.cssText=`width:${w}px;height:${h}px;left:${Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))}px;top:${Math.max(8,Math.min(innerHeight-h-8,r.top+r.height/2-h/2))}px`;const born=performance.now();d.onclick=()=>{const el=document.querySelector(sel),mc=el&&el.closest('.mc');if(LPT=='touch'&&performance.now()-born<400)return;if(mc)shopClick(+mc.dataset.m,true);else if(LPT=='touch')hidePeek()};document.body.appendChild(d);PK={sel,src:img.src}}
+function showPeek(img,sel){hidePeek();const d=document.createElement('div'),r=img.getBoundingClientRect(),ph=innerWidth<1100,h=ph?Math.min(innerHeight*.72,(innerWidth-16)*277/200):Math.min(innerHeight-16,Math.max(240,Math.min(300,r.height*1.5))),w=h*200/277,shop=!!img.closest('.mkt');d.id='peek';d.innerHTML=`<img src="${img.getAttribute('src')}" alt="">`;if(shop)d.className='go';if(ph&&LPT=='touch'){const mc=img.closest('.mc');d.innerHTML+=`<div class="tip">${mc&&canBuy(+mc.dataset.m)?'Tap the card to buy it':'Tap outside to close'}</div>`}d.style.cssText=`width:${w}px;height:${h}px;left:${Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))}px;top:${Math.max(8,Math.min(innerHeight-h-8-(ph?40:0),r.top+r.height/2-h/2))}px`;const born=performance.now();d.onclick=()=>{const el=document.querySelector(sel),mc=el&&el.closest('.mc');if(LPT=='touch'&&performance.now()-born<400)return;if(mc)shopClick(+mc.dataset.m,true);else if(LPT=='touch')hidePeek()};document.body.appendChild(d);PK={sel,src:img.src}}
 // Only real movement or a tap opens the preview: a redraw that slides a card under a resting cursor does not.
 for(const ev of['pointermove','pointerdown'])document.addEventListener(ev,e=>{LPT=e.pointerType||'mouse';if(e.target.closest&&e.target.closest('#peek'))return;const t=e.target.closest&&e.target.closest('.own img,.mkt .mc');if(!t){hidePeek();return}const img=t.tagName=='IMG'?t:t.querySelector('img.ca');if(!img){hidePeek();return}const sel=t.tagName=='IMG'?`[data-k="${t.dataset.k}"]`:`[data-m="${t.dataset.m}"] img.ca`;if(!PK||PK.sel!==sel)showPeek(img,sel)});
 // The change in life floats next to the dial for a moment.
@@ -393,8 +463,8 @@ let CHS='';
 function chs(k){CHS=k;draw_()}
 function amDrop(i){CHS='';amkt(i)}
 document.addEventListener('click',e=>{if(performance.now()-PHT<350&&e.target.closest&&e.target.closest('.ctl .act,.ctl .extra')){e.stopPropagation();e.preventDefault()}},true);
-function draw_(){if(!G)return;hpTrack();const key=[G.cur,G.ph,!!G.place,G.over].join();if(key!==PHK){PHK=key;PHT=performance.now();CHS=''}document.title=(G.over==null&&G.cur===LOC?'● Your turn: ':'')+'Skyline Showdown';if(G.mkt.join()!==MKK){MKK=G.mkt.join();MKT=performance.now()}if(G.cur!==ME||G.ph!='buy'||!G.kn)ENDC=false;autoRoll();let RC=readyState();let o=G.over;let pl=p=>{let i=G.t[p],t=T[i];return `<div class="card pl ${p==ME?'mine':'theirs'} ${G.cur==p&&o==null?'on':''}">${penalty(p)?`<span class="tsb" title="${G.dom&&G.dom[p]?'Dominate':'Thunder Stomp'}">−${penalty(p)} ${DT}</span>`:''}<div class="face" style="background:${t.g}">${t.img?`<img src="${t.img}" alt="">`:ART[i]}<span class="who ${p==LOC?'me':''}">${nm(p)}</span></div><div class="nm">${t.n}</div><div class="pow">${t.p}</div><div class="dial" style="--v:${100*G.hp[p]/G.mx[p]}%" aria-label="Health ${G.hp[p]} of ${G.mx[p]}"><div><b>${G.hp[p]}</b><small>/ ${G.mx[p]} ❤️</small></div>${hpFx(p)}</div><div class="res"><span title="Energy">⚡ ${G.en[p]}</span><span title="Dice tokens">${DT} ${G.dt[p]}</span></div><div class="own ${G.keep[p].length<5?'few':''}">${G.keep[p].map((n,i)=>kimg(n,p+'-'+i)).join('')||'<small class="mk">No cards</small>'}</div></div>`};
-let h=`<div class="arena">${pl(ME)}<div class="mid">`;if(DISC)h+=`<div class="card bar over"><b>Connection lost. Trying to reconnect… ${Math.max(0,120-Math.floor((Date.now()-DISC)/1000))}s</b><div class="mk">The game continues from where you left off once the connection is back.</div><div class="row"><button onclick="leaveMatch()">Leave match</button></div></div>`;if(G.scP&&G.scP.o===ME)h+=`<div class="card bar over"><b>Superconductor: ${rivName()} gained ${G.scP.n} energy. Discard it to gain ${G.scP.n} energy too?</b><div class="row"><button class="p" onclick="scpUse(true)">Discard and gain ${G.scP.n} energy</button><button onclick="scpUse(false)">Keep it</button></div></div>`;
+function draw_(){if(!G)return;if(G.ed)return drawTB();hpTrack();const key=[G.cur,G.ph,!!G.place,G.over].join();if(key!==PHK){PHK=key;PHT=performance.now();CHS=''}document.title=(G.over==null&&G.cur===LOC?'● Your turn: ':'')+'Skyline Showdown';if(G.mkt.join()!==MKK){MKK=G.mkt.join();MKT=performance.now()}if(G.cur!==ME||G.ph!='buy'||!G.kn)ENDC=false;autoRoll();let RC=readyState();let o=G.over;let pl=p=>{let i=G.t[p],t=T[i];return `<div class="card pl ${p==ME?'mine':'theirs'} ${G.cur==p&&o==null?'on':''}">${penalty(p)?`<span class="tsb" title="${G.dom&&G.dom[p]?'Dominate':'Thunder Stomp'}">−${penalty(p)} ${DT}</span>`:''}<div class="face" style="background:${t.g}">${t.img?`<img src="${t.img}" alt="">`:ART[i]}<span class="who ${p==LOC?'me':''}">${nm(p)}</span></div><div class="nm">${t.n}</div><div class="pow">${t.p}</div><div class="dial" style="--v:${100*G.hp[p]/G.mx[p]}%" aria-label="Health ${G.hp[p]} of ${G.mx[p]}"><div><b>${G.hp[p]}</b><small>/ ${G.mx[p]} ❤️</small></div>${hpFx(p)}</div><div class="res"><span title="Energy">⚡ ${G.en[p]}</span><span title="Dice tokens">${DT} ${G.dt[p]}</span></div><div class="own ${G.keep[p].length<5?'few':''}">${G.keep[p].map((n,i)=>kimg(n,p+'-'+i)).join('')||'<small class="mk">No cards</small>'}</div></div>`};
+let h=`<div class="arena" data-sh="${MSH}">${mtop()}${pl(ME)}<div class="mid">`;if(DISC)h+=`<div class="card bar over"><b>Connection lost. Trying to reconnect… ${Math.max(0,120-Math.floor((Date.now()-DISC)/1000))}s</b><div class="mk">The game continues from where you left off once the connection is back.</div><div class="row"><button onclick="leaveMatch()">Leave match</button></div></div>`;if(G.scP&&G.scP.o===ME)h+=`<div class="card bar over"><b>Superconductor: ${rivName()} gained ${G.scP.n} energy. Discard it to gain ${G.scP.n} energy too?</b><div class="row"><button class="p" onclick="scpUse(true)">Discard and gain ${G.scP.n} energy</button><button onclick="scpUse(false)">Keep it</button></div></div>`;
 if(o!=null){if(SFX_DONE!==G){SFX_DONE=G;playEnd(o===LOC);recMatch(o===LOC)}h+=endBox()}
 else{let my=G.cur==ME,wait=my&&G.scP&&G.scP.o!==ME,say=wait?`Waiting for ${rivName()} (Superconductor)`:!my?rivName()+' is playing…':G.ph=='pick'?'Pick a bonus symbol':G.ph=='tdl'?'Choose which marker to advance':G.ph=='hib'?'Hibernation: wake up or stay asleep':G.ph=='buy'?(G.place?'Tap a dashed space to place your token':G.kmv?'Tap your King token to move it':G.kn?'Use your King power, buy a card or end your turn':'Buy a card or end your turn'):G.tbPick?`Choose 2 dice to leave out (${G.hold.filter(x=>x).length}/2)`:G.rolls?(G.rolls>=maxR(ME)?'No rolls left: resolve your dice':G.hold.length&&G.hold.every(x=>x)?'All dice held: resolve, or release some':'Tap dice to hold, then reroll or resolve'):(preRoll(G.cur)||'Your turn: rolling…');let act='',x='';const grp=(label,btns)=>btns?`<span class="grp"><span class="mk">${label}</span>${btns}</span>`:'';
 if(my&&G.ph=='roll'){if(G.tbPick)act=`<button class="p" onclick="tbSkip()" ${G.hold.filter(x=>x).length==2?'':'disabled'}>Leave out these 2 dice</button><button onclick="tbCancel()">Cancel</button>`;else {const no=G.rolls>=maxR(ME)||G.rolls&&G.hold.every(x=>x);act=`<button class="${no?'':'p'}" onclick="roll()" ${no||G.tsl?'disabled':''}>${G.rolls?'Reroll unheld dice':'Roll dice'}</button><button class="${no?'p':''}" onclick="resolve()" ${G.rolls?'':'disabled'}>Resolve</button>`};
@@ -411,8 +481,8 @@ if(my&&o==null&&inBuy()&&has(ME,'Alien Metabolism')&&!(G.amU&&G.amU[ME])){const 
 if(my&&has(ME,'Unchained')&&G.bz.length&&!G.place&&['roll','buy','tdl'].includes(G.ph))x+=`<button onclick="unc(ME)" title="Unchained: tap to change">Buzz: ${G.uo&&G.uo[ME]?'as printed':'all '+BI[0]}</button>`;if(wait)act=x='';
 if(my&&G.ph=='tdl')say=`Gigazaur: choose a marker to pull${G.tdlN>1?` (${G.tdlN} left)`:''}`;if(my&&G.ph=='pick'&&G.spk)say=G.spk.mode<0?'Special: choose a combination':`Special: pick symbol ${G.spk.got.length+1} of ${G.spk.modes[G.spk.mode].length} (${G.spk.modes[G.spk.mode][G.spk.got.length]} copies)`;if(my&&G.place){const pl=G.place,pv=PV&&PV.u===pl;say=pv?`Place ${tokName(pl)} here?`:`Place ${tokName(pl)}: tap a dashed space`;act=(pv?`<button class="p" onclick="put('${PV.m}',${PV.s},${PVF})">Place here</button>`:'')+(BT[pl.id][0]==2&&BT[pl.id][1].length==2?`<button onclick="pvFlip()">Turn token around</button>`:'')+(pl.u&&pl.card?`<button onclick="skipTok()">Leave it where it is</button>`:'');x=`<img src="art/buzz/${pl.id[0]=='k'?'king':pl.id}.png" alt="Buzz token" style="height:28px">`+x}
 h+=`<div class="card bar ctl"><div class="say"><b>${say}</b>${G.ph=='roll'?` <span class="mk">Roll ${G.rolls}/${maxR(G.cur)}</span>`:''}</div><div class="row dice">${G.dice.map((d,i)=>`<button aria-label="${N[d]}${G.hold[i]?', held':''}" class="die ${G.hold[i]?'h':''} ${RLG&&RLG[i]?'rolling':''}" onclick="tog(${i})"><span class="cube"><span class="f front">${F[d]}</span><span class="f back">${F[(d+3)%6]}</span><span class="f right">${F[(d+1)%6]}</span><span class="f left">${F[(d+4)%6]}</span><span class="f top">${F[(d+2)%6]}</span><span class="f bottom">${F[(d+5)%6]}</span></span></button>`).join('')}</div><div class="row act">${act}</div><div class="row extra">${x}</div></div>`}
-h+=`<div class="mkt ${o==null&&G.cur==ME&&(G.ph=='buy'||inBuy())?'live':'idle'}">${G.mkt.map((k,i)=>{let c=C[k];return `<div class="mw"><button class="mc ${G.en[ME]>=cost(i)?'ok':'no'}" data-m="${i}" onclick="shopClick(${i})" ${canBuy(i)?'':'disabled'}>${cimg(c[0])}${i==2?'<span class="dis">−1</span>':''}</button></div>`}).join('')}</div><div class="card bd" style="padding:6px">${board2()}</div></div>${pl(1-ME)}<div class="side"><div class="hd"><h1>Skyline Showdown</h1>${o==null?'<button class="sm" onclick="quitGame()">Leave</button>':''}</div>${recapNow()}<div class="card" id="log">${G.log.map(l=>`<div class="${l.startsWith(nm(LOC)+' ')||l.startsWith(nm(LOC)+':')?'me':l.startsWith(nm(1-LOC)+' ')||l.startsWith(nm(1-LOC)+':')?'ri':''}">${l}</div>`).join('')}</div>`+settingsBox()+rules()+`</div>`+buzzBox()+`</div>`;
-const was=[...document.querySelectorAll('.side details')].map(d=>d.open),sc=[...document.querySelectorAll('.own')].map(e=>e.scrollTop),lgEl=document.getElementById('log'),lgTop=lgEl?lgEl.scrollTop:0;document.body.className='ingame';app.innerHTML=h;const lgNew=document.getElementById('log');if(lgNew)lgNew.scrollTop=lgTop;document.querySelectorAll('.side details').forEach((d,i)=>{if(was[i])d.open=true});document.querySelectorAll('.own').forEach((e,i)=>{e.scrollTop=sc[i]||0});if(PK){const el=document.querySelector(PK.sel);if(!el||el.src!==PK.src)hidePeek()}}
+h+=`<div class="mkt ${o==null&&G.cur==ME&&(G.ph=='buy'||inBuy())?'live':'idle'}">${G.mkt.map((k,i)=>{let c=C[k];return `<div class="mw"><button class="mc ${G.en[ME]>=cost(i)?'ok':'no'}" data-m="${i}" onclick="shopClick(${i})" ${canBuy(i)?'':'disabled'}>${cimg(c[0])}${i==2?'<span class="dis">−1</span>':''}</button></div>`}).join('')}</div><div class="card bd" style="padding:6px">${board2()}</div></div>${pl(1-ME)}<div class="side"><div class="hd"><h1>Skyline Showdown</h1>${o==null?'<button class="sm" onclick="quitGame()">Leave</button>':''}</div>${recapNow()}<div class="card" id="log">${G.log.map(l=>`<div class="${l.startsWith(nm(LOC)+' ')||l.startsWith(nm(LOC)+':')?'me':l.startsWith(nm(1-LOC)+' ')||l.startsWith(nm(1-LOC)+':')?'ri':''}">${l}</div>`).join('')}</div>`+settingsBox()+rules()+`</div>`+buzzBox()+mSheet()+`</div>`;
+const was=[...document.querySelectorAll('.side details')].map(d=>d.open),sc=[...document.querySelectorAll('.own')].map(e=>e.scrollTop),shT=[...document.querySelectorAll('.buzz,.msh')].map(e=>e.scrollTop),lgEl=document.getElementById('log'),lgTop=lgEl?lgEl.scrollTop:0;document.body.className='ingame';app.innerHTML=h;const lgNew=document.getElementById('log');if(lgNew)lgNew.scrollTop=lgTop;document.querySelectorAll('.side details').forEach((d,i)=>{if(was[i])d.open=true});document.querySelectorAll('.own').forEach((e,i)=>{e.scrollTop=sc[i]||0});document.querySelectorAll('.buzz,.msh').forEach((e,i)=>{e.scrollTop=shT[i]||0});if(PK){const el=document.querySelector(PK.sel);if(!el||el.src!==PK.src)hidePeek()}}
 
 // ---- Pop-ups that stay readable across redraws: bought cards and Camouflage dice ----
 let FXQ=[],FXB=false,MVA={};
@@ -420,15 +490,317 @@ function fx(html,ms){FXQ.push([html,ms]);if(!FXB)fxNext()}
 function fxNext(){const it=FXQ.shift();FXB=!!it;if(!it)return;const d=document.createElement('div');d.className='fx';d.innerHTML=it[0];d.style.animationDuration=it[1]+'ms';document.body.appendChild(d);setTimeout(()=>{d.remove();fxNext()},it[1])}
 function buyFx(p,n,c){if(p===LOC&&BZ[n])return;fx(`<b>${nm(p)} bought</b>${cimg(n)}<b>${n} · ${c}⚡</b>`,2800)}
 function camFx(p,d,h){fx(`<b>Camouflage: ${nm(p)}</b><div class="fxd">${d.map(x=>`<span class="${x==1?'hit':''}">${F[x]}</span>`).join('')}</div><b>${h} damage ignored</b>`,3200)}
+/* ====== TOKYO BAY EDITION (see HANDOVER.md, "Editions") ====== */
+// ================= Tokyo Bay edition: data =================
+// Edition table. Classic points at the base project's tables (T, C), Tokyo Bay at its own (TBM, CB). Rules code asks G.ed ('b' for Tokyo Bay, absent for Classic).
+const EDT={c:{id:'c',name:'Classic',title:'Skyline Showdown',mon:()=>T},b:{id:'b',name:'Tokyo Bay',title:'Skyline Showdown: Tokyo Bay',mon:()=>TBM}};
+let ED=EDT[(()=>{try{return localStorage.getItem('ss_edition')==='b'?'b':'c'}catch(e){return 'c'}})()];
+const isTB=()=>!!G&&G.ed==='b',MON=()=>isTB()?TBM:ED.mon();
+const BAYP='skybay-';
+const TBK=['giga','kitty','meka','king','pengu','alien'];
+const TBTH={hades:2,gigarex:1,pagura:1,iron:1,kraken:1,bunny:2,giga:2,kitty:2,meka:2,king:2,pengu:1,alien:2}; // Specials needed to activate the power
+const TBM=[
+{n:'H.A.D.E.S.',k:'hades',img:'art/tokyobay/monster-board-101.webp',hp:13,p:'<span>2 ❗ move the token 1 zone: die, Fame, or 3 damage</span>',e:'🤖',g:'linear-gradient(160deg,#16325c,#3d6fb5 55%,#f2b84b)',r:'-1deg'},
+{n:'Gigarex',k:'gigarex',img:'art/tokyobay/monster-board-102.webp',hp:13,p:'<span>❗ you and Rival take 1. Each 2 more ❗: Rival takes 3</span>',e:'🦖',g:'linear-gradient(160deg,#3a1b06,#c2561b 55%,#ffd166)',r:'1.5deg'},
+{n:'Pagura',k:'pagura',img:'art/tokyobay/monster-board-103.webp',hp:14,p:'<span>x ❗ reveal x cards and fish their symbols</span>',e:'🦀',g:'linear-gradient(160deg,#0b3c6e,#d6504b 55%,#ffd8a8)',r:'-2deg'},
+{n:'Iron Back',k:'iron',img:'art/tokyobay/monster-board-104.webp',hp:13,p:'<span>❗ gain a shield (max 4), or spend them for ⚡ or damage</span>',e:'🛡️',g:'linear-gradient(160deg,#2b2f3a,#7d8795 55%,#ffd166)',r:'1deg'},
+{n:'Kraken',k:'kraken',img:'art/tokyobay/monster-board-105.webp',hp:15,p:'<span>❗ take a reroll token or give a no-roll token</span>',e:'🐙',g:'linear-gradient(160deg,#10382a,#2f9e8f 55%,#c3f0ca)',r:'2deg'},
+{n:'Cyber Bunny',k:'bunny',img:'art/tokyobay/monster-board-106.webp',hp:13,p:'<span>2 ❗ reveal a Cyber Bunny token</span>',e:'🐰',g:'linear-gradient(160deg,#2a1560,#9b4dca 50%,#ffb3d9)',r:'-1.5deg'}
+].concat(T.map((t,i)=>Object.assign({},t,{k:TBK[i]})));
+// [name, type D/K/R, cost (0 = X), text]. Index + 1 = cell of art/tokyobay/power-cards.webp (see INVENTORY.md; names to cells are derived from the art).
+const CB=[
+['Forgotten Relic','D',3,'Capture 1 Debris tile.'],['Artificer','D',3,'Pull 1 Destruction. You may take 3 damage to pull 1 more Destruction.'],['Master of Ruin','D',5,'Place the Destruction marker on its starting tile. Gain 1 dice token.'],['Super Counterattack','D',0,'X is the number of Debris tiles on the board. All Monsters take X damage. (Costs X.)'],
+['Jaws in the Bay','D',3,'Choose a Debris tile on the board without a marker on it. Apply its bonus 2 times, then put the tile on top of the stack.'],['Overload','D',3,'Gain 2 energy for each ❗ in your Roll this turn.'],['Secret Weapon','D',3,'Activate your special power as if you rolled 2 ❗ (pay 3 energy) or 6 ❗ (pay 8 energy).'],['Helping Hand','D',3,'Gain 1 heart for each Heart and dice token Debris bonus on the board.'],
+['Catch This!','D',8,'Put one of your captured Debris tiles on the bottom of the stack. Your Rival takes 6 damage.'],['Jealousy','D',4,'Pull 1 Destruction for each of your Rival\'s Keep cards. Your Rival may discard Keep cards before this is resolved.'],['Surprise Attack','D',4,'Your Rival takes 1 damage for each ❗ in your Roll this turn.'],['Special Move','D',4,'Pull 1 Fame or 1 Destruction for each time you activated your special power this turn (max. 2).'],
+['Super Rare Monster','D',5,'Pull 2 Fame.'],['Tidal Wave','D',2,'Each Monster must discard a Keep card.'],['Chaotic Architecture','D',4,'Choose the Fame or Destruction track: apply all Debris bonuses on this track.'],['Last Chance','D',3,'You and your Rival each capture 1 Debris tile.'],
+['Drain the Bay','D',4,'Reveal all the Debris tiles in the stack. Apply all their bonuses. Reshuffle the stack.'],['Pillage the Port','D',4,'Choose and apply 2 effects, your Rival applies the remaining one: gain 3 hearts / gain 1 dice token / pull 1 Destruction.'],
+['Chaos Magic','K',5,'If you have all six symbols in your Roll, capture 1 Debris tile.'],['Gambler','K',3,'If your Rival has at least 5 of a kind in their Roll, gain 3 energy.'],['Safe Haven','K',3,'When resolving their Roll, if your Rival has at least 1 Heart, gain 1 heart.'],['Lost at Sea','R',3,'Just before your Rival resolves their Roll, discard this card to cancel all their Hearts.'],
+['Dangerous Waters','K',5,'Capture 1 Debris tile when you buy this card. Each time your Rival applies an Energy or Heart Debris bonus, they lose it instead of gaining it.'],['Metagame Monster','K',6,'You ignore any damage dealt to you by Power cards or special powers.'],['Martial Expert','K',5,'Your Rival takes 2 damage instead of 1 when you apply the damage Debris bonus.'],['Tide Master','K',3,'On their turn, your Rival cannot reroll dice more times than you did on your turn.'],
+['Quick Recharge','K',3,'Gain 2 energy instead of 1 when you apply the energy Debris bonus.'],['Giant Shield','K',3,'When your Rival is resolving their Roll, if you must take 5 or more damage, do not take any.'],['Camouflage','K',4,'You may roll 1 die for each damage you take. Each Heart rolled ignores 1 damage.'],['Tribute','K',3,'When the Fame or Destruction marker reaches its starting tile, gain 1 dice token.'],
+['Solid Ground','K',7,'For each of your captured Debris tiles, add 1 smash to your Roll.'],['Vampiric Look','K',7,'On your turn, when your Rival takes their first damage, gain 1 heart.'],['For Family','K',5,'Victory: you have fewer hearts than your Rival and you have captured 2 Debris tiles.'],['Uncertain Destiny','K',5,'Before resolving your Roll, you may change 1 Destruction to Fame or vice versa.'],
+['Forecasting','K',2,'At the end of your turn, gain 1 additional energy if you did not buy any Power cards this turn.'],['Lightning Power','K',4,'For each 2 ❗ in your Roll, gain 1 energy. Victory: have 18 energy.'],['Mission Assignment','K',5,'If you do not have any Fame or Destruction in your Roll, your Rival takes 2 damage.'],['Overloaded','K',4,'Victory: have 7 Keep cards.'],
+['Armor Plating','K',5,'Ignore the first damage you take on each of your Rival\'s turns.'],['Extra Head','K',7,'You roll 1 additional die each turn.'],['Alien Metabolism','K',2,'Once per turn, you may discard a card from the market.'],['Colossal','K',9,'Lose 3 hearts when you buy this card. Your maximum is now 20 hearts. For each 2 ❗ in your Roll, gain 1 heart. Victory: have 20 hearts.'],
+['Made in a Lab','K',4,'The first card you buy each turn costs 1 less energy (minimum 1).'],['Multi-Missiles','K',6,'For each 2 smash in your Roll, you may pay 1 energy to make your Rival take 2 damage.'],['Night Vision','K',3,'When you must draw a Debris tile, draw 2, keep 1 and put the other on the bottom of the stack.'],['Network Overload','K',4,'If your Rival pulls Fame or Destruction 3 or more times when resolving their Roll, they lose all their energy.'],
+['Risky Lift','K',4,'You roll 1 additional die each turn. If you have at least 4 of a kind in your Roll, take 10 damage before resolving it.'],['Submersible','R',7,'Just before your Rival resolves their Roll, discard this card to cancel all their smash.'],['Multitask','K',5,'If you have at least 4 different results in your Roll, pull 1 Fame.'],['Giant Brain','K',4,'You may roll the dice 1 additional time each turn.']
+];
+const CBI=n=>CB.findIndex(c=>c[0]===n),cbSlug=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const CBP=n=>`art/tokyobay/cards/${cbSlug(n)}.jpg`;
+// Debris bonus per tile type: 1 dice token, 2 heart, 3 energy, 4 smash on the Rival; the King's tiles give a heart and one more.
+const TBB={1:[1],2:[2],3:[3],4:[4],101:[2,1],102:[2,4],103:[2,3],104:[2,2]},TBBN={1:'dice token',2:'heart',3:'energy',4:'smash'};
+// Pagura's fishing: the symbol printed on each card is not in the capture, so each card gets one from a fixed table (0 smash, 1 heart, 2 energy, 3 dice token, 4 Fame, 5 Destruction).
+const FISH=i=>(i*5+2)%6;
+
+// ================= Tokyo Bay edition: rules =================
+const TBLINE={g:'Fame',h:'Destruction'};
+function tbStartWith(me,o){
+  const tiles=[];for(let t=1;t<=4;t++)for(let k=0;k<6;k++)tiles.push(t);
+  G={ed:'b',t:[me,o],hp:[TBM[me].hp,TBM[o].hp],mx:[TBM[me].hp,TBM[o].hp],en:[0,1],pos:{g:0,h:0},tl:{g:{},h:{}},ds:sh(tiles),cap:[[],[]],kt:[[101,102,103,104],[101,102,103,104]],
+    sup:[[1,2,3,4,5,6],[1,2,3,4,5,6]],sa:[[],[]],keep:[[],[]],cur:0,dice:[],hold:[],rolls:0,fx:0,ph:'roll',deck:sh(CB.map((c,i)=>i)),mkt:[],log:[],over:null,bought:false,first:true,dt:[0,0],xd:0,
+    q:null,rq:[],lr:[3,3],mz:[0,0],sh:[0,0],kk:[{r:[],n:[]},{r:[],n:[]}],bt:sh([0,0,1,1,2,2,3,3]),bh:[[],[]],cx:{},add:[],spT:[0,0],spA:[0,0],pc:[0,0],apU:[false,false],vU:false,amU:[false,false],dmgT:[0,0],labU:false,snap:null};
+  if(R(2)){G.cur=1;G.en=[1,0]}
+  G.mkt=[tbDrawC(),tbDrawC(),tbDrawC()];lg(`${TBM[me].n} vs ${TBM[o].n}. ${nm(G.cur)} goes first.`);
+  tbBegin();
+}
+function tbDrawC(no=[]){if(!G.deck.length){const used=[...G.keep[0],...G.keep[1]].map(CBI).concat(G.mkt,no);G.deck=sh(CB.map((c,i)=>i).filter(i=>!used.includes(i)))}return G.deck.pop()}
+function tbBegin(){const p=G.cur;G.dice=[];G.hold=[];G.rolls=0;G.fx=0;G.ph='roll';G.bought=false;G.xd=0;G.q=null;G.rq=[];G.cx={};G.add=[];G.spT[p]=0;G.spA[p]=0;G.pc[p]=0;G.apU=[false,false];G.vU=false;G.amU=[false,false];G.dmgT=[0,0];G.labU=false;
+  G.snap={p,hp:[...G.hp]};draw_();if(!NET&&G.cur==1)later(tbAi,700)}
+const tbKind=p=>TBM[G.t[p]].k;
+const tbCount=l=>l.reduce((c,d)=>(c[d]++,c),[0,0,0,0,0,0]);
+const tbBase=p=>(G.first?5:6)+(has(p,'Extra Head')?1:0)+(has(p,'Risky Lift')?1:0);
+const tbMaxR=p=>{let m=3+(has(p,'Giant Brain')?1:0);const o=1-p;if(has(o,'Tide Master'))m=Math.min(m,Math.max(1,G.lr[o]||3));return m};
+const tbLocked=i=>i>=G.dice.length-G.fx||G.kk[G.cur].n.includes(G.dice[i]);
+const tbCanSdt=p=>G.over==null&&G.ed==='b'&&G.ph=='roll'&&!G.rolls&&!G.q&&G.dt[p]>0&&Math.min(8,tbBase(p))+G.xd<8;
+const tbInBuy=()=>G.over==null&&!G.q&&G.ph=='buy';
+const tbCanRoll=p=>{if(G.cur!==p||G.ph!='roll'||G.q||G.over!=null)return false;if(!G.rolls)return true;if(G.hold.every(x=>x))return false;if(G.rolls<tbMaxR(p))return G.dice.some((d,i)=>!G.hold[i]&&!tbLocked(i));return G.dice.some((d,i)=>!G.hold[i]&&!tbLocked(i)&&G.kk[p].r.includes(d))};
+// ---- wins ----
+function tbWinners(){const w=[];for(const p of[0,1]){const s=p?-1:1,o=1-p;
+  if(G.hp[o]<=0&&G.hp[p]>0)w.push([p,'life']);
+  else if(G.cap[p].length>=3)w.push([p,'tiles']);
+  else if(G.pos.g*s>=4&&G.pos.h*s>=4)w.push([p,'tracks']);
+  else if(has(p,'Colossal')&&G.hp[p]>=20||has(p,'Lightning Power')&&G.en[p]>=18||has(p,'Overloaded')&&G.keep[p].length>=7||has(p,'For Family')&&G.hp[p]<G.hp[o]&&G.cap[p].length>=2)w.push([p,'card'])}return w}
+function tbCheck(){if(G.over!=null)return;if(G.hp[0]<=0&&G.hp[1]<=0){G.over=2;G.why='tie';lg('Both monsters are down: the game ends in a tie');return}const w=tbWinners();if(!w.length)return;const a=w.find(x=>x[0]===G.cur)||w[0];G.over=a[0];G.why=a[1];G.both=w.length>1;lg(`${nm(a[0])} wins!`)}
+// ---- damage, bonuses, pulls ----
+function tbHurt(p,n,src){if(G.over!=null||n<=0)return 0;
+  if(src!='d'&&has(p,'Metagame Monster')){lg(`${nm(p)} ignores ${n} damage (Metagame Monster)`);return 0}
+  if(has(p,'Camouflage')){const d=Array.from({length:n},()=>R(6)),h=d.filter(x=>x==1).length;lg(`${nm(p)} rolls ${d.map(x=>F[x]).join(' ')} for Camouflage: ${h} damage ignored`);n-=h}
+  if(n>0&&G.cur!=p&&has(p,'Armor Plating')&&!G.apU[p]){G.apU[p]=true;n--;lg(`${nm(p)} ignores 1 damage (Armor Plating)`)}
+  if(n>0&&G.sh[p]>0){const u=Math.min(G.sh[p],n);G.sh[p]-=u;n-=u;lg(`${nm(p)} blocks ${u} damage with shields (Ionic Shield)`)}
+  if(n<=0){return 0}
+  G.hp[p]=Math.max(0,G.hp[p]-n);G.dmgT[p]+=n;playSlap();if(!DIC)lg(`${nm(p)} takes ${n} damage`);
+  if(G.cur===1-p&&!G.vU&&has(1-p,'Vampiric Look')){G.vU=true;tg('Vampiric Look',()=>heal(1-p,1))}
+  tbCheck();return n}
+function tbLose(p,what,n){if(what=='h'){G.hp[p]=Math.max(0,G.hp[p]-n);lg(`${nm(p)} loses ${n} ❤️ (Dangerous Waters)`)}else{G.en[p]=Math.max(0,G.en[p]-n);lg(`${nm(p)} loses ${n}⚡ (Dangerous Waters)`)}tbCheck()}
+function tbBonus(p,t){const o=1-p,dw=has(o,'Dangerous Waters');for(const b of TBB[t]||[]){if(G.over!=null)return;
+  if(b==1)dtok(p,1);else if(b==2){if(dw)tbLose(p,'h',1);else heal(p,1)}else if(b==3){if(dw)tbLose(p,'e',1);else enr(p,has(p,'Quick Recharge')?2:1)}else if(b==4)tbHurt(o,has(p,'Martial Expert')?2:1,'t')}tbCheck()}
+function tbTile(p){if(!G.ds.length)return null;if(has(p,'Night Vision')&&G.ds.length>1){const a=G.ds.pop(),b=G.ds.pop(),sc=t=>t==2&&G.hp[p]<G.mx[p]?3:t==3?2.5:t==1?2:t==4&&G.hp[1-p]<=3?4:1.5,k=sc(a)>=sc(b)?a:b,x=k===a?b:a;G.ds.unshift(x);lg(`${nm(p)} draws 2 Debris tiles, keeps one (Night Vision)`);return k}return G.ds.pop()}
+function tbCapture(p,n){for(let i=0;i<n&&G.over==null;i++){const t=tbTile(p);if(t==null){lg('No Debris tile left to capture');return}G.cap[p].push(t);lg(`${nm(p)} captures a Debris tile (${G.cap[p].length}/3)`);tbBonus(p,t);tbCheck()}}
+function tbPull(p,m,n){let mv=0,cap=0;G.pc[p]+=n;for(let i=0;i<n&&G.over==null;i++){const np=G.pos[m]+(p?-1:1);
+  if(Math.abs(np)>4){cap++;tbCapture(p,1);continue}
+  if(np!=0&&!G.tl[m][np]){const t=tbTile(p);if(t==null)break;G.tl[m][np]=t;lg(`A Debris tile is placed on the ${TBLINE[m]} track`)}
+  G.pos[m]=np;mv++;if(np!=0)tbBonus(p,G.tl[m][np]);if(np==0&&has(p,'Tribute'))tg('Tribute',()=>dtok(p,1));tbCheck()}
+  if(mv||cap){const tx=`${TBLINE[m]} ${mv} space${mv>1?'s':''}${cap?` and ${cap} captured`:''}`;if(DR)DR.push(tx);else lg(`${nm(p)} pulls ${tx}`)}}
+const tbTiles=()=>{let n=0;for(const m of['g','h'])n+=Object.keys(G.tl[m]).filter(k=>+k!=0).length;return n};
+// ---- questions: a step that needs a choice sets G.q and stops; the answer (tbAns) goes on ----
+const TBS={},TBA={},TBAI={};
+function tbQ(p,k,text,opts,c){G.q={p,k,t:text,o:opts,c:c||{}};return true}
+function tbRun(){let n=0;tbCheck();while(G.over==null&&!G.q&&G.rq.length&&n++<800){const s=G.rq.shift();if(TBS[s[0]](...s.slice(1)))break}
+  if(!G.q)tbCheck();
+  if(G.over==null&&!G.q&&!G.rq.length&&G.ph=='res')tbAfter();
+  if(G.q&&!NET&&G.q.p==1)later(tbAiAns,450)}
+function tbAns(i){const q=G.q;if(!q||q.p!==ME||G.over!=null||!Number.isInteger(i)||i<0||i>=q.o.length)return;G.q=null;TBA[q.k](q,i);tbRun();if(G.over==null)draw_()}
+function tbAiAns(){const q=G.q;if(!q||q.p!=1||NET||G.over!=null)return;const i=TBAI[q.k]?TBAI[q.k](q):0;runAct('tbAns',[i],1);draw_()}
+// ---- rolling ----
+function tbDoRoll(){playRoll();const p=G.cur;
+  if(!G.rolls){const sa=G.sa[p],n=Math.min(8,tbBase(p)+G.xd);G.dice=Array.from({length:n},()=>R(6)).concat(sa.map(f=>f-1));G.fx=sa.length;G.hold=G.dice.map((d,i)=>i>=n);G.sa[p]=[];if(sa.length)lg(`${nm(p)} adds ${sa.length} support token${sa.length>1?'s':''} to the Roll`)}
+  else{const over=G.rolls>=tbMaxR(p);G.dice=G.dice.map((d,i)=>G.hold[i]||tbLocked(i)||over&&!G.kk[p].r.includes(d)?d:R(6))}
+  G.rolls++;RLG=G.dice.map((_,i)=>!G.hold[i]&&!tbLocked(i));if(G.dice.length==6&&G.dice.every(d=>d===G.dice[0]))setTimeout(()=>playRare(G.dice[0]),650);draw_();clearTimeout(RLT);RLT=setTimeout(()=>{RLG=null;draw_()},650)}
+// ---- resolving: the steps run in order, a question pauses them ----
+function tbResolve(){const p=G.cur;if(G.over!=null||G.q||!G.rolls||G.ph!='roll'||p!==ME)return;
+  G.ph='res';G.kk[p].r=[];G.kk[p].n=[];G.lr[p]=G.rolls;G.pc[p]=0;G.cx={};G.add=[];const sp=G.dice.filter(d=>d==5).length;G.spT[p]=sp;
+  G.rq=[['pre'],['ud'],['spec',p,TBACT[tbKind(p)](sp),'roll'],['calc'],['spec',p,TBACT[tbKind(p)](sp),'post'],['mm'],['sup'],['fin']];tbRun()}
+const TBACT={hades:s=>Math.floor(s/2),gigarex:s=>s>=1?1:0,pagura:s=>s>=1?1:0,iron:s=>s>=1?1:0,kraken:s=>s,bunny:s=>Math.floor(s/2),giga:s=>Math.floor(s/2),kitty:s=>s>1?1:0,meka:s=>s>1?1:0,king:s=>Math.floor(s/2),pengu:s=>s,alien:s=>s>1?1:0};
+TBS.pre=()=>{const p=G.cur,o=1-p;const opts=[],ids=[];if(has(o,'Lost at Sea')&&G.dice.some(d=>d==1)){opts.push('Discard Lost at Sea: cancel all Hearts');ids.push('h')}if(has(o,'Submersible')&&G.dice.some(d=>d==0)){opts.push('Discard Submersible: cancel all smash');ids.push('s')}
+  if(!opts.length)return false;opts.push('Do not use it');return tbQ(o,'pre',`%${p} is about to resolve: use a reactive card?`,opts,{ids})};
+TBA.pre=(q,i)=>{const id=q.c.ids[i];if(!id)return;const o=q.p,n=id=='h'?'Lost at Sea':'Submersible';G.keep[o].splice(G.keep[o].indexOf(n),1);G.cx[id]=true;lg(`${nm(o)} discards ${n}: all ${id=='h'?'Hearts':'smash'} are cancelled`);if(G.rq.length)G.rq.unshift(['pre'])};
+TBAI.pre=q=>q.c.ids.length?0:0;
+TBS.ud=()=>{const p=G.cur;if(!has(p,'Uncertain Destiny')||!G.dice.some(d=>d==3||d==4))return false;const o=['Ignore the effect'],ids=[0];if(G.dice.includes(4)){o.push('Change 1 Destruction to Fame');ids.push(1)}if(G.dice.includes(3)){o.push('Change 1 Fame to Destruction');ids.push(2)}return tbQ(p,'ud','Uncertain Destiny',o,{ids})};
+TBA.ud=(q,i)=>{const id=q.c.ids[i];if(!id)return;const from=id==1?4:3,to=id==1?3:4,k=G.dice.indexOf(from);G.dice[k]=to;lg(`${nm(q.p)} uses Uncertain Destiny: ${N[from]} becomes ${N[to]}`)};
+TBAI.ud=q=>{const p=q.p,c=tbCount(G.dice);if(c[3]==2&&q.c.ids.includes(2)&&c[4]<2)return q.c.ids.indexOf(2);if(c[4]==2&&q.c.ids.includes(1)&&c[3]<2)return q.c.ids.indexOf(1);if(c[3]>=3&&c[4]==2)return q.c.ids.indexOf(1);if(c[4]>=3&&c[3]==2)return q.c.ids.indexOf(2);return 0};
+// special power: ['spec',p,units,mode] runs one unit and queues the rest. Alienoid adds symbols to the Roll (before calc), the others act when the dice are resolved (mode 'post').
+TBS.spec=(p,n,mode)=>{if(n<=0)return false;const k=tbKind(p),o=1-p;
+  if(k=='alien'){if(mode=='roll'){const c=Math.max(1,G.spT[p]-1);return tbQ(p,'asym',`Alienoid: add ${c} symbol${c>1?'s':''} of one kind to your Roll`,[0,1,2,3,4].map(f=>N[f]),{n,mode,c})}return false}
+  if(mode=='roll')return false;
+  G.spA[p]=Math.min(2,G.spA[p]+1);
+  if(k=='hades'){G.mz[p]=G.mz[p]%3+1;const z=G.mz[p];lg(`${nm(p)} moves the H.A.D.E.S. token to zone ${z}`);if(z==1)tg('R.A.M.P.A.R.T. Protocol',()=>dtok(p,1));else if(z==2)tg('R.A.M.P.A.R.T. Protocol',()=>tbPull(p,'g',1));else tg('R.A.M.P.A.R.T. Protocol',()=>tbHurt(o,3,'c'));G.rq.unshift(['spec',p,n-1,mode]);return false}
+  if(k=='gigarex'){tg('Prehistoric Rage',()=>{tbHurt(p,1,'c');tbHurt(o,1,'c');for(let i=0;i<Math.floor((G.spT[p]-1)/2);i++)tbHurt(o,3,'c')});return false}
+  if(k=='pagura'){const x=Math.max(1,G.spT[p]),a=[0,0,0,0,0,0],seen=[];for(let i=0;i<x&&G.deck.length;i++){const id=G.deck.pop();seen.push(id);a[FISH(id)]++}G.deck.unshift(...seen);
+    lg(`${nm(p)} fishes ${seen.map(i=>CB[i][0]).join(', ')||'nothing'}: ${a[0]} smash, ${a[1]} heart, ${a[2]} energy, ${a[3]} dice token${a[4]&&a[5]?', Fame and Destruction':''}`);
+    tg('Treasure Hunter',()=>{if(a[0])tbHurt(o,a[0],'c');if(a[1])heal(p,a[1]);if(a[2])enr(p,a[2]);if(a[3])dtok(p,a[3]);if(a[4]&&a[5]){tbPull(p,'g',1);tbPull(p,'h',1)}});return false}
+  if(k=='iron'){const s=Math.max(1,G.spT[p]),o2=[`Gain ${Math.min(s,4-G.sh[p])} shield${s>1?'s':''}`],ids=['g'];if(G.sh[p]>0){o2.push(`Spend ${G.sh[p]} shield${G.sh[p]>1?'s':''}: gain ${G.sh[p]}⚡`,`Spend ${G.sh[p]} shield${G.sh[p]>1?'s':''}: Rival takes ${G.sh[p]}`);ids.push('e','d')}return tbQ(p,'iron','Ionic Shield',o2,{ids,s})}
+  if(k=='kraken'){const fr=[0,1,2,3,4,5].filter(f=>!G.kk[p].r.includes(f)),fn=[0,1,2,3,4,5].filter(f=>!G.kk[o].n.includes(f)),opts=[],ids=[];fr.forEach(f=>{opts.push(`Take a reroll token: ${N[f]}`);ids.push(['r',f])});fn.forEach(f=>{opts.push(`Give a no-roll token: ${N[f]}`);ids.push(['n',f])});if(!opts.length)return false;return tbQ(p,'kraken','Tentacle Trap',opts,{ids,n})}
+  if(k=='bunny'){if(!G.bt.length){lg('The Cyber Bunny stack is empty');return false}const t=G.bt.shift();G.bh[p].push(t);lg(`${nm(p)} reveals a Cyber Bunny token: ${TBBUN[t][0]}`);G.rq.unshift(['spec',p,n-1,mode]);return false}
+  if(k=='giga')return tbQ(p,'gpull',`Gigazaur: pull a marker (${n} left)`,['Pull Fame 1','Pull Destruction 1'],{n,mode});
+  if(k=='kitty'){const e=2*Math.floor(2*G.spT[p]/3);tg('Cat-astrophic Power',()=>enr(p,e));return false}
+  if(k=='meka')return false;
+  if(k=='king'){if(!G.kt[p].length){lg('The King has no tiles left');return false}return tbQ(p,'king',`The King: put a tile on top of the stack (${n} left)`,G.kt[p].map(t=>`Tile ${t-100}: ❤️ + ${t==104?'❤️':t==101?'die':t==102?'smash':'⚡'}`),{n,mode})}
+  if(k=='pengu'){tg('Cryo-gadgets',()=>dtok(p,1));G.rq.unshift(['spec',p,n-1,mode]);return false}
+  return false};
+TBA.asym=(q,i)=>{const p=q.p;for(let k=0;k<q.c.c;k++)G.add.push(i);lg(`${nm(p)} adds ${q.c.c}×${F[i]} to the Roll (Alien Technology)`)};
+TBAI.asym=q=>{const c=tbCount(G.dice.concat(G.add));const p=q.p,o=1-p,w=[c[0]>=1?c[0]:0,G.hp[p]<6?3:0,.4,c[3]>=1?c[3]*2:0,c[4]>=1?c[4]*2:0];return w.indexOf(Math.max(...w))};
+TBA.iron=(q,i)=>{const p=q.p,id=q.c.ids[i],o=1-p;if(id=='g'){const g=Math.min(q.c.s,4-G.sh[p]);G.sh[p]+=g;lg(`${nm(p)} gains ${g} shield${g>1?'s':''} (Ionic Shield)`)}else{const s=G.sh[p];G.sh[p]=0;if(id=='e')tg('Ionic Shield',()=>enr(p,s));else tg('Ionic Shield',()=>tbHurt(o,s,'c'))}G.spA[p]=Math.min(2,G.spA[p]+1)};
+TBAI.iron=q=>{const p=q.p;if(G.sh[p]>=3&&q.c.ids.includes('d')&&G.hp[1-p]<=G.sh[p]+2)return q.c.ids.indexOf('d');if(G.sh[p]>=4&&q.c.ids.includes('e'))return q.c.ids.indexOf('e');return 0};
+TBA.kraken=(q,i)=>{const p=q.p,[t,f]=q.c.ids[i];if(t=='r'){G.kk[p].r.push(f);lg(`${nm(p)} takes a reroll token (${N[f]})`)}else{G.kk[1-p].n.push(f);lg(`${nm(p)} gives a no-roll token (${N[f]}) to ${nm(1-p)}`)}G.spA[p]=Math.min(2,G.spA[p]+1);G.rq.unshift(['spec',p,q.c.n-1,'post'])};
+TBAI.kraken=q=>{const j=q.c.ids.findIndex(([t,f])=>t=='n'&&f==3);return j>=0?j:q.c.ids.findIndex(([t])=>t=='n')>=0?q.c.ids.findIndex(([t])=>t=='n'):0};
+TBA.gpull=(q,i)=>{const p=q.p;tbPull(p,i?'h':'g',1);G.rq.unshift(['spec',p,q.c.n-1,q.c.mode])};
+TBAI.gpull=q=>{const p=q.p,s=p?-1:1;return G.pos.g*s>=G.pos.h*s?0:1};
+TBA.king=(q,i)=>{const p=q.p,t=G.kt[p].splice(i,1)[0];G.ds.push(t);lg(`${nm(p)} puts one of The King's tiles on top of the stack`);G.rq.unshift(['spec',p,q.c.n-1,q.c.mode])};
+const TBBUN=[['Fresh shop: discard the 3 cards, reveal 3 new ones, +1 energy'],['Fan pick: draw 5 cards, swap one with a shop card'],['Discount: all cards cost 1 less this turn'],['Big discount: 1 card costs 3 less this turn']];
+// the Roll itself
+TBS.calc=()=>{const p=G.cur,o=1-p,k=tbKind(p),sp=G.spT[p];let dice=G.dice.filter(d=>!(d==1&&G.cx.h)&&!(d==0&&G.cx.s));let c=tbCount(dice);G.add.forEach(f=>c[f]++);
+  const full=G.hp[p]>=G.mx[p],hearts=c[1],cnt=tbCount(G.dice.concat(G.add));
+  if(has(p,'Risky Lift')&&Math.max(...cnt)>=4)tg('Risky Lift',()=>tbHurt(p,10,'c'));
+  if(G.over!=null)return false;
+  if(has(p,'Solid Ground')&&G.cap[p].length){c[0]+=G.cap[p].length;lg(`Solid Ground adds ${G.cap[p].length} smash`)}
+  if(has(o,'Gambler')&&Math.max(...cnt)>=5)tg('Gambler',()=>enr(o,3));
+  if(has(o,'Safe Haven')&&c[1]>=1)tg('Safe Haven',()=>heal(o,1));
+  if(has(p,'Chaos Magic')&&cnt.every(x=>x>0))tg('Chaos Magic',()=>tbCapture(p,1));
+  if(has(p,'Mission Assignment')&&!cnt[3]&&!cnt[4])tg('Mission Assignment',()=>tbHurt(o,2,'c'));
+  if(has(p,'Lightning Power')&&sp>=2)tg('Lightning Power',()=>enr(p,Math.floor(sp/2)));
+  if(has(p,'Colossal')&&sp>=2)tg('Colossal',()=>heal(p,Math.floor(sp/2)));
+  const s=[];
+  if(G.over==null&&c[0]){let m=k=='meka'&&sp>1?sp:1,d=c[0]*m;if(has(o,'Giant Shield')&&d>=5){lg(`${nm(o)} takes no damage (Giant Shield)`);d=0}DIC=true;tbHurt(o,d,'d');DIC=false;if(d)s.push(`${d} damage${m>1?` (${c[0]}×${m})`:''}`)}
+  if(G.over==null&&c[1]){heal(p,c[1]);s.push(`heal ${c[1]}`)}
+  if(G.over==null&&c[2]){G.en[p]+=c[2];s.push(`+${c[2]}⚡`)}
+  const n=[3,4].map(f=>Math.max(0,c[f]-2));DR=s;if(G.over==null)tbPull(p,'g',n[0]);if(G.over==null)tbPull(p,'h',n[1]);DR=null;
+  if(G.over==null&&cnt.filter(x=>x>0).length>=4&&has(p,'Multitask'))tg('Multitask',()=>tbPull(p,'g',1));
+  if(has(o,'Network Overload')&&G.pc[p]>=3&&G.en[p]>0&&G.over==null)tg('Network Overload',()=>{G.en[p]=0;lg(`${nm(p)} loses all their energy`)});
+  const k_=G.dice.map(d=>F[d]).join(' ');lg(`${nm(p)}: ${k_} → ${s.join(', ')||'nothing'}`);
+  // support tokens: one per condition met
+  let N_=0;if(cnt[3]>=1&&cnt[3]<=2)N_++;if(cnt[4]>=1&&cnt[4]<=2)N_++;if(sp>=1&&sp<TBTH[k])N_++;if(hearts>0&&full)N_++;
+  G.supN=Math.min(N_,G.sup[p].length);G.mmN=Math.floor(c[0]/2);return false};
+TBS.mm=()=>{const p=G.cur;if(!has(p,'Multi-Missiles')||!G.mmN||G.en[p]<1||G.over!=null)return false;const m=Math.min(G.mmN,G.en[p]);return tbQ(p,'mm','Multi-Missiles: pay 1⚡ per 2 smash dice for 2 damage each',Array.from({length:m+1},(_,i)=>i?`Pay ${i}⚡: Rival takes ${2*i}`:'Do not pay'),{})};
+TBA.mm=(q,i)=>{if(i){G.en[q.p]-=i;tg('Multi-Missiles',()=>tbHurt(1-q.p,2*i,'c'))}};TBAI.mm=q=>G.hp[1-q.p]<=2*q.o.length?q.o.length-1:0;
+TBS.sup=()=>{const p=G.cur;if(!G.supN||G.over!=null)return false;return tbQ(p,'sup',`Take a support token for next turn (${G.supN} left)`,G.sup[p].map(f=>`Take ${N[f-1]}`).concat(['No more tokens']),{})};
+TBA.sup=(q,i)=>{const p=q.p;if(i>=G.sup[p].length){G.supN=0;return}const f=G.sup[p].splice(i,1)[0];G.sa[p].push(f);G.supN--;lg(`${nm(p)} takes a ${N[f-1]} support token for the next turn`);G.supU=1;if(G.supN>0)G.rq.unshift(['sup'])};
+TBAI.sup=q=>{const p=q.p,l=G.sup[p];const w=l.map(f=>f==1||f==2?2:f==3?1:f==6?3:1.5);return w.indexOf(Math.max(...w))};
+TBS.fin=()=>{G.supN=0;G.mmN=0;return false};
+function tbAfter(){G.ph='buy';G.rq=[];tbCheck();if(G.over==null&&!NET&&G.cur==1)later(tbShop,600);draw_()}
+// ---- buying ----
+const tbCost=i=>{const k=CB[G.mkt[i]];let b=k[2]?k[2]:Math.max(1,tbTiles());b=Math.max(0,b-(i==2?1:0));if(has(G.cur,'Made in a Lab')&&!G.labU)b=Math.max(1,b-1);if(G.bd1)b=Math.max(0,b-1);if(G.bd3==G.mkt[i])b=Math.max(0,b-3);return b};
+const tbCanBuy=(i,p=G.cur)=>G.cur===p&&tbInBuy()&&G.en[p]>=tbCost(i)&&!has(p,CB[G.mkt[i]][0])&&!(CB[G.mkt[i]][0]=='Catch This!'&&!G.cap[p].length)&&!(CB[G.mkt[i]][0]=='Jaws in the Bay'&&!tbJaws().length);
+const tbJaws=()=>{const l=[];for(const m of['g','h'])for(const k of Object.keys(G.tl[m]))if(+k!=0&&+k!==G.pos[m])l.push([m,+k]);return l};
+function tbBuy(i,p=G.cur){if(!tbCanBuy(i,p))return;const id=G.mkt[i],k=CB[id],c=tbCost(i);G.en[p]-=c;G.bought=true;if(has(p,'Made in a Lab'))G.labU=true;G.bd3=G.bd3===id?null:G.bd3;
+  const n=k[0];G.mkt.splice(i,1);G.mkt.unshift(tbDrawC([...G.mkt,id]));lg(`${nm(p)} bought ${n} (${c}⚡)`);if(G.snap&&G.snap.p===p){G.snap.buy=(G.snap.buy||[]);G.snap.buy.push(n)}
+  fx(`<b>${nm(p)} bought</b>${cimgB(n)}<b>${n} · ${c}⚡</b>`,2600);
+  if(k[1]!='D'){G.keep[p].push(n);if(n=='Dangerous Waters')tbCapture(p,1);if(n=='Colossal'){G.mx[p]=20;G.hp[p]=Math.max(1,G.hp[p]-3);lg(`${nm(p)} loses 3 ❤️ (Colossal)`)}tbCheck()}
+  else TBFX[n](p,c);
+  tbRun();draw_()}
+const TBFX={
+'Forgotten Relic':p=>tbCapture(p,1),
+'Artificer':p=>{tbPull(p,'h',1);if(G.over==null&&G.hp[p]>3)tbQ(p,'art','Artificer: take 3 damage to pull 1 more Destruction?',['Take 3 damage, pull 1 Destruction','No'],{})},
+'Master of Ruin':p=>{G.pos.h=0;lg(`${nm(p)} puts the Destruction marker on its starting tile`);dtok(p,1);if(has(p,'Tribute'))dtok(p,1)},
+'Super Counterattack':p=>{const x=tbTiles();lg(`Super Counterattack: every monster takes ${x}`);tbHurt(p,x,'c');tbHurt(1-p,x,'c')},
+'Jaws in the Bay':p=>{const l=tbJaws();if(!l.length)return;tbQ(p,'jaws','Jaws in the Bay: choose a tile on the board',l.map(([m,k])=>`${TBLINE[m]} track, space ${k}: ${TBB[G.tl[m][k]].map(b=>TBBN[b]).join(' + ')}`),{l})},
+'Overload':p=>{enr(p,2*G.spT[p])},
+'Secret Weapon':(p,c)=>{const o=['Activate with 2 ❗ (paid 3)'];if(G.en[p]>=5)o.push('Pay 5 more: activate with 6 ❗');tbQ(p,'sw','Secret Weapon',o,{})},
+'Helping Hand':p=>{let n=0;for(const m of['g','h'])for(const k of Object.keys(G.tl[m]))if(+k!=0)n+=TBB[G.tl[m][k]].filter(b=>b==1||b==2).length;heal(p,n)},
+'Catch This!':p=>tbQ(p,'catch','Catch This!: put which captured tile on the bottom of the stack?',G.cap[p].map(t=>`Tile: ${TBB[t].map(b=>TBBN[b]).join(' + ')}`),{}),
+'Jealousy':p=>{const o=1-p,n=G.keep[o].length;if(!n){lg('Jealousy: the Rival has no Keep card');return}tbQ(o,'jeal',`Jealousy: %${p} pulls 1 Destruction for each of your Keep cards (${n}). Discard cards to reduce it`,['Keep them all'].concat(G.keep[o].map(c=>`Discard ${c}`)),{})},
+'Surprise Attack':p=>tbHurt(1-p,G.spT[p],'c'),
+'Special Move':p=>{const n=Math.min(2,G.spA[p]);if(!n)return;tbQ(p,'smove',`Special Move: pull ${n} time${n>1?'s':''}`,['Pull Fame','Pull Destruction'],{n})},
+'Super Rare Monster':p=>tbPull(p,'g',2),
+'Tidal Wave':p=>{for(const q of[p,1-p])if(G.keep[q].length){if(!NET&&q==1){const x=G.keep[1].splice(R(G.keep[1].length),1)[0];lg(`${nm(1)} discards ${x} (Tidal Wave)`)}else G.rq.push(['tidal',q])}},
+'Chaotic Architecture':p=>tbQ(p,'chaos','Chaotic Architecture: which track?',['Fame track','Destruction track'],{}),
+'Last Chance':p=>{tbCapture(p,1);tbCapture(1-p,1)},
+'Drain the Bay':p=>{const l=[...G.ds];lg(`Drain the Bay reveals ${l.length} tiles`);for(const t of l){if(G.over!=null)break;tbBonus(p,t)}G.ds=sh(G.ds)},
+'Pillage the Port':p=>tbQ(p,'pil','Pillage the Port: choose the first effect for you',['Gain 3 hearts','Gain 1 dice token','Pull 1 Destruction'],{left:[0,1,2],got:[]})
+};
+const tbPil=(p,e)=>{if(e==0)heal(p,3);else if(e==1)dtok(p,1);else tbPull(p,'h',1)};
+TBA.art=(q,i)=>{if(!i)tbHurt(q.p,3,'c'),G.over==null&&tbPull(q.p,'h',1)};TBAI.art=q=>G.hp[q.p]>9?0:1;
+TBA.jaws=(q,i)=>{const[m,k]=q.c.l[i],t=G.tl[m][k];tbBonus(q.p,t);tbBonus(q.p,t);delete G.tl[m][k];G.ds.push(t);lg(`${nm(q.p)} puts a tile on top of the stack (Jaws in the Bay)`)};TBAI.jaws=q=>0;
+TBA.sw=(q,i)=>{const p=q.p;let n=2;if(i){G.en[p]-=5;n=6}G.spT[p]=G.spT[p];const k=tbKind(p);G.rq.unshift(['spec2',p,n]);};
+TBS.spec2=(p,n)=>{const k=tbKind(p),sv=G.spT[p],units=TBACT[k](n);G.spT[p]=n;G.rq.unshift(['spec',p,units,'free'],['unsp',p,sv]);return false};TBS.unsp=(p,sv)=>{G.spT[p]=sv;return false};
+TBAI.sw=q=>G.en[q.p]>=5&&G.hp[1-q.p]<=6?1:0;
+TBA.catch=(q,i)=>{const p=q.p,t=G.cap[p].splice(i,1)[0];G.ds.unshift(t);lg(`${nm(p)} puts a captured tile at the bottom of the stack`);tbHurt(1-p,6,'c')};TBAI.catch=q=>0;
+TBS.jealq=(o,p)=>{const n=G.keep[o].length;if(!n){return false}return tbQ(o,'jeal',`Jealousy: %${p} pulls ${n} Destruction. Discard more?`,['Done'].concat(G.keep[o].map(c=>`Discard ${c}`)),{})};
+TBA.jeal=(q,i)=>{const o=q.p,p=1-o;if(i){const x=G.keep[o].splice(i-1,1)[0];lg(`${nm(o)} discards ${x} (Jealousy)`);G.rq.unshift(['jealq',o,p]);return}tbPull(p,'h',G.keep[o].length)};
+TBAI.jeal=q=>0;
+TBA.smove=(q,i)=>{const p=q.p;tbPull(p,i?'h':'g',1);if(q.c.n>1)G.rq.unshift(['smv',p,q.c.n-1])};TBS.smv=(p,n)=>tbQ(p,'smove','Special Move: pull again',['Pull Fame','Pull Destruction'],{n});TBAI.smove=q=>{const p=q.p,s=p?-1:1;return G.pos.g*s>=G.pos.h*s?0:1};
+TBS.tidal=q=>tbQ(q,'tid','Tidal Wave: discard a Keep card',G.keep[q].map(c=>`Discard ${c}`),{});TBA.tid=(q,i)=>{const x=G.keep[q.p].splice(i,1)[0];lg(`${nm(q.p)} discards ${x} (Tidal Wave)`)};TBAI.tid=q=>0;
+TBA.chaos=(q,i)=>{const m=i?'h':'g';for(const k of Object.keys(G.tl[m]))if(+k!=0&&G.over==null)tbBonus(q.p,G.tl[m][k])};TBAI.chaos=q=>0;
+TBA.pil=(q,i)=>{const p=q.p,e=q.c.left[i];tbPil(p,e);const left=q.c.left.filter((_,j)=>j!=i);if(left.length==2&&G.over==null){tbQ(p,'pil','Pillage the Port: choose the second effect for you',left.map(e=>['Gain 3 hearts','Gain 1 dice token','Pull 1 Destruction'][e]),{left})}else{lg(`${nm(1-p)} gets the remaining effect (Pillage the Port)`);tbPil(1-p,left[0])}};
+TBAI.pil=q=>0;
+function tbAm(i){const p=G.cur;if(!tbInBuy()||p!==ME||!has(p,'Alien Metabolism')||G.amU[p]||i<0||i>2)return;G.amU[p]=true;lg(`${nm(p)} discards ${CB[G.mkt[i]][0]} from the market (Alien Metabolism)`);G.mkt.splice(i,1);G.mkt.unshift(tbDrawC(G.mkt));draw_()}
+function tbRefresh(p=G.cur){if(!tbInBuy()||G.en[p]<2||p!==G.cur)return;G.en[p]-=2;const n=[];for(let i=0;i<3;i++)n.push(tbDrawC(n));G.mkt=n;lg(`${nm(p)} refreshed the market`);draw_()}
+// Cyber Bunny tokens: use one in the buy phase
+function tbBun(i){const p=G.cur;if(!tbInBuy()||p!==ME||!G.bh[p][i]===undefined||G.bh[p][i]===undefined)return;const t=G.bh[p].splice(i,1)[0];lg(`${nm(p)} uses a Cyber Bunny token: ${TBBUN[t][0]}`);
+  if(t==0){G.mkt=[];for(let k=0;k<3;k++)G.mkt.push(tbDrawC(G.mkt));enr(p,1)}
+  else if(t==1){const five=[];for(let k=0;k<5&&G.deck.length;k++)five.push(G.deck.pop());if(five.length){const pick=five.reduce((a,b)=>CB[a][2]>=CB[b][2]?a:b),j=R(3),old=G.mkt[j];G.mkt[j]=pick;G.deck.push(...five.filter(x=>x!=pick),old);G.deck=sh(G.deck);lg(`${nm(p)} swaps ${CB[old][0]} for ${CB[pick][0]}`)}}
+  else if(t==2)G.bd1=true;else G.bd3=G.mkt[2];
+  draw_()}
+function tbEnd(){const p=G.cur;if(!tbInBuy())return;if(!G.bought){G.en[p]++;lg(`${nm(p)} gains 1⚡`);if(has(p,'Forecasting')){G.en[p]++;lg(`${nm(p)} gains 1 more ⚡ (Forecasting)`)}}tbCheck();if(G.over==null)tbNext(p);else draw_()}
+function tbNext(p){G.bd1=false;G.bd3=null;G.first=false;G.snap=null;G.cur=1-p;tbBegin()}
+
+// ================= Tokyo Bay edition: actions, computer, screen =================
+function tbRoll(){if(!tbCanRoll(ME))return;tbDoRoll()}
+function tbCanTog(i){return G.cur===ME&&G.over==null&&G.ph=='roll'&&!G.q&&G.rolls>0&&i>=0&&i<G.dice.length&&!tbLocked(i)&&(G.rolls<tbMaxR(ME)||G.kk[ME].r.includes(G.dice[i]))}
+function tbResolveA(){tbResolve()}
+function tbSdt(){if(G.cur!==ME||!tbCanSdt(ME))return;G.dt[ME]--;G.xd++;draw_()}
+function tbPreRoll(p){return tbCanSdt(p)?'Spend a dice token or roll':''}
+function cimgB(n){return `<img class='ca' src='${CBP(n)}' alt='${n.replace(/'/g,'&#39;')}'>`}
+function kimgB(n,k){return `<img data-k='${k}' src='${CBP(n)}' alt='${n.replace(/'/g,'&#39;')}'>`}
+// The computer (seat 1): holds what helps, answers its own questions, buys sensible cards.
+function tbAi(){if(G.over!=null||G.cur!=1||G.q)return;if(G.ph!='roll')return;
+  while(tbCanSdt(1)&&G.dt[1]>0&&G.xd<2){G.dt[1]--;G.xd++}
+  const step=()=>{if(G.over!=null||G.cur!=1)return;if(G.q){later(step,500);return}tbDoRoll();
+    if(tbCanRoll(1)){const c=tbCount(G.dice),k=tbKind(1),th=TBTH[k],w=[c[0],G.hp[1]<6?c[1]*1.5:0,.4*c[2],c[3]*(c[3]>=2?2:1)+(c[3]==2?1:0),c[4]*(c[4]>=2?2:1)+(c[4]==2?1:0),c[5]*(c[5]<th?.9:.5)];const b=w.indexOf(Math.max(...w));G.hold=G.dice.map((d,i)=>d==b||tbLocked(i));draw_();later(step,650)}
+    else{runAct('resolve',[],1);draw_();later(tbShop,700)}};
+  step()}
+const tbBad=n=>{const hp=G.hp[1],x=tbTiles();return n=='Super Counterattack'&&(hp<=x+2||G.hp[0]>hp+3)||n=='Colossal'&&hp<=6||n=='Risky Lift'&&hp<=11||n=='Tidal Wave'&&G.keep[1].length>=G.keep[0].length||n=='Surprise Attack'&&!G.spT[1]||n=='Overload'&&!G.spT[1]||n=='Special Move'&&!G.spA[1]||n=='Drain the Bay'&&G.ds.length<8||n=='Last Chance'&&G.cap[0].length>=G.cap[1].length||n=='Artificer'&&hp<=4};
+function tbShop(){if(G.over!=null||G.cur!=1)return;if(G.q||G.ph!='buy'){later(tbShop,500);return}
+  if(G.bh[1].length&&Math.random()<.6){ME=1;tbBun(0);ME=0}
+  if(has(1,'Alien Metabolism')&&!G.amU[1]&&Math.random()<.4){ME=1;tbAm(R(3));ME=0}
+  const a=[0,1,2].filter(i=>tbCanBuy(i,1)&&!has(1,CB[G.mkt[i]][0])&&!tbBad(CB[G.mkt[i]][0]));
+  if(a.length&&Math.random()<.85){let i=a[R(a.length)];if(G.hp[1]<7){const h=a.find(j=>['Helping Hand','Pillage the Port','Colossal'].includes(CB[G.mkt[j]][0]));if(h!==undefined)i=h}tbBuy(i,1);later(tbShop,600)}else later(()=>{tbEnd()},500)}
+// ---- screen ----
+function tbWhy(){const w=G.over;if(w==2)return 'Both monsters were down at the same time: a tie';const l=1-w,who=w===LOC&&myName()==='You'?'You':nm(w);const m={life:(l===LOC&&myName()==='You'?'You have':nm(l)+' has')+' no ❤️ left',tiles:who+' captured 3 Debris tiles',tracks:'Both markers reached the last tile on '+(w===LOC&&myName()==='You'?'your':nm(w)+"'s")+' side',card:who+(w===LOC&&myName()==='You'?' met':' met')+' the victory condition of a Power card'}[G.why]||'';return m+(G.both?' (more than one condition at once: the player whose turn it is wins)':'')}
+const TBIC={1:'🎲',2:'❤️',3:'⚡',4:'🐾'};
+function tbTileDiv(t,cls=''){const k=t>100;return `<span class="tbt ${cls}" data-t="${t}" style="background-image:url(art/tokyobay/${k?'debris-king':'debris-base'}.webp);background-position-x:${(k?t-101:t-1)*100/3}%" title="${(TBB[t]||[]).map(b=>TBBN[b]).join(' + ')}"></span>`}
+function tbBoard(){const sg=ME?-1:1;let h='<div class="tbb">';
+  for(const m of['g','h']){h+=`<div class="tbl"><b class="tbn">${m=='g'?'★ FAME':'🏙️ DESTRUCTION'}</b><div class="tbr">`;
+    for(let j=0;j<9;j++){const pos=sg*(4-j),t=pos==0?0:G.tl[m][pos],mine=pos*sg>0,mk=G.pos[m]==pos;
+      h+=`<div class="tbs ${pos==0?'st':t?'tl':'wt'} ${mine?'mine':pos?'theirs':''}" data-pos="${pos}">${pos==0?`<span class="tbt st${m}" style="background-image:url(art/tokyobay/debris-start.webp);background-position-x:${m=='g'?0:100}%"></span>`:t?tbTileDiv(t,mine?'':'flip'):'<i class="tbw"></i>'}${mk?`<span class="mkr ${m}">${m=='g'?'★':'🏙️'}</span>`:''}</div>`}
+    h+='</div></div>'}
+  return h+`<div class="tbi">Stack ${G.ds.length} tiles</div></div>`}
+function tbPow(p){const k=tbKind(p),a=[];
+  const sup=G.sup[p].length,sa=G.sa[p];a.push(`<span title="Support tokens available">🪙 ${sup}</span>`);if(sa.length)a.push(`<span title="Support tokens ready for the next turn">next turn: ${sa.map(f=>F[f-1]).join('')}</span>`);
+  if(k=='iron'||G.sh[p])a.push(`<span title="Shield tokens">🛡️ ${G.sh[p]}</span>`);
+  if(k=='hades')a.push(`<span title="H.A.D.E.S. token zone">zone ${G.mz[p]||'start'}</span>`);
+  if(k=='kraken'){const r=G.kk[p].r,n=G.kk[p].n;if(r.length)a.push(`<span title="Reroll tokens">reroll ${r.map(f=>F[f]).join('')}</span>`);if(n.length)a.push(`<span title="No-roll tokens">no-roll ${n.map(f=>F[f]).join('')}</span>`)}
+  if(k=='bunny'||G.bh[p].length)a.push(`<span title="Cyber Bunny tokens">🐰 ${G.bh[p].length}</span>`);
+  if(k=='king')a.push(`<span title="The King's tiles left">tiles ${G.kt[p].length}</span>`);return a.join(' ')}
+function drawTB(){hpTrack();const key=[G.cur,G.ph,!!G.q,G.over].join();if(key!==PHK){PHK=key;PHT=performance.now();CHS=''}document.title=(G.over==null&&G.cur===LOC?'● Your turn: ':'')+ED.title;if(G.mkt.join()!==MKK){MKK=G.mkt.join();MKT=performance.now()}autoRoll();const RC=readyState(),o=G.over;
+  const pl=p=>{const t=TBM[G.t[p]];return `<div class="card pl ${p==ME?'mine':'theirs'} ${G.cur==p&&o==null?'on':''}"><div class="face" style="background:${t.g}">${t.img?`<img src="${t.img}" alt="">`:''}<span class="who ${p==LOC?'me':''}">${nm(p)}</span></div><div class="nm">${t.n}</div><div class="pow">${t.p}</div><div class="dial" style="--v:${100*G.hp[p]/G.mx[p]}%" aria-label="Health ${G.hp[p]} of ${G.mx[p]}"><div><b>${G.hp[p]}</b><small>/ ${G.mx[p]} ❤️</small></div>${hpFx(p)}</div><div class="res"><span title="Energy">⚡ ${G.en[p]}</span><span title="Dice tokens">${DT} ${G.dt[p]}</span></div><div class="tbx">${tbPow(p)}</div><div class="tbc" title="Captured Debris tiles">${G.cap[p].map(t=>tbTileDiv(t)).join('')||'<small class="mk">No captured tiles</small>'}</div><div class="own ${G.keep[p].length<5?'few':''}">${G.keep[p].map((n,i)=>kimgB(n,p+'-'+i)).join('')||'<small class="mk">No cards</small>'}</div></div>`};
+  let h=`<div class="arena tb" data-sh="${MSH}">${mtop()}${pl(ME)}<div class="mid">`;
+  if(DISC)h+=`<div class="card bar over"><b>Connection lost. Trying to reconnect… ${Math.max(0,120-Math.floor((Date.now()-DISC)/1000))}s</b><div class="mk">The game continues from where you left off once the connection is back.</div><div class="row"><button onclick="leaveMatch()">Leave match</button></div></div>`;
+  if(o!=null){if(SFX_DONE!==G){SFX_DONE=G;playEnd(o===LOC);recMatch(o===LOC)}h+=endBox()}
+  else{const my=G.cur==ME,q=G.q,mine=q&&q.p===ME,qt=q?q.t.replace(/%(\d)/g,(m,s)=>nm(+s)):'';
+    if(q){const ask=q.p===ME;h+=ask?`<div class="card bar over"><b>${qt}</b><div class="row">${q.o.map((l,i)=>`<button class="${i?'':'p'} sm" onclick="tbAns(${i})">${l}</button>`).join('')}</div></div>`:`<div class="card bar over"><b>Waiting for ${rivName()}: ${qt}</b></div>`}
+    let say=q?(mine?qt:`Waiting for ${rivName()}…`):!my?rivName()+' is playing…':G.ph=='roll'?(G.rolls?(G.rolls>=tbMaxR(ME)&&!G.kk[ME].r.length?'No rolls left: resolve your dice':G.hold.length&&G.hold.every(x=>x)?'All dice held: resolve, or release some':'Tap dice to hold, then reroll or resolve'):(tbPreRoll(G.cur)||'Your turn: rolling…')):G.ph=='buy'?'Buy a card or end your turn':'Resolving…',act='',x='';
+    if(my&&!q&&G.ph=='roll'){const no=!tbCanRoll(ME);act=`<button class="${no?'':'p'}" onclick="roll()" ${no?'disabled':''}>${G.rolls?'Reroll unheld dice':'Roll dice'}</button><button class="${no?'p':''}" onclick="resolve()" ${G.rolls?'':'disabled'}>Resolve</button>`;if(tbCanSdt(ME))x+=`<button onclick="sdt()">Spend ${DT} (+1 die)</button>`;if(G.xd)x+=`<span class="mk">+${G.xd} extra</span>`;if(G.fx)x+=`<span class="mk">${G.fx} support die${G.fx>1?'':''} (fixed)</span>`}
+    if(my&&!q&&G.ph=='buy'){act=`<button class="p main ${RC?'flash':''}" onclick="end()" ${tbInBuy()?'':'disabled'}>End turn${G.bought?'':' (+1⚡)'}</button><button class="main" onclick="refresh()" ${G.en[ME]<2||!tbInBuy()?'disabled':''}>Refresh market (2⚡)</button>`;
+      if(has(ME,'Alien Metabolism')&&!G.amU[ME]){const k=CHS.startsWith('am')?CHS.slice(2):null;if(k===null)x+=`<button onclick="chs('am')" title="Once per turn, discard a card from the shop">Alien Metabolism: discard…</button>`;else{x='';say='Alien Metabolism: discard which card from the shop?';act=G.mkt.map((c,i)=>`<button class="sm" onclick="tbAm(${i});chs('')">${CB[c][0]}</button>`).join('')+`<button class="sm" onclick="chs('')">Cancel</button>`}}
+      G.bh[ME].forEach((t,i)=>{x+=`<button class="sm" onclick="tbBun(${i})" title="${TBBUN[t][0]}">🐰 ${TBBUN[t][0].split(':')[0]}</button>`})}
+    h+=`<div class="card bar ctl"><div class="say"><b>${say}</b>${G.ph=='roll'?` <span class="mk">Roll ${G.rolls}/${tbMaxR(G.cur)}</span>`:''}</div><div class="row dice">${G.dice.map((d,i)=>`<button aria-label="${N[d]}${G.hold[i]?', held':''}" class="die ${G.hold[i]||tbLocked(i)?'h':''} ${RLG&&RLG[i]?'rolling':''}" ${tbLocked(i)?'title="Fixed die"':''} onclick="tog(${i})"><span class="cube"><span class="f front">${F[d]}</span><span class="f back">${F[(d+3)%6]}</span><span class="f right">${F[(d+1)%6]}</span><span class="f left">${F[(d+4)%6]}</span><span class="f top">${F[(d+2)%6]}</span><span class="f bottom">${F[(d+5)%6]}</span></span></button>`).join('')}</div><div class="row act">${act}</div><div class="row extra">${x}</div></div>`}
+  h+=`<div class="mkt ${o==null&&G.cur==ME&&tbInBuy()?'live':'idle'}">${G.mkt.map((k,i)=>`<div class="mw"><button class="mc ${G.en[ME]>=tbCost(i)?'ok':'no'}" data-m="${i}" onclick="shopClick(${i})" ${tbCanBuy(i,ME)?'':'disabled'}>${cimgB(CB[k][0])}<span class="bz">${tbCost(i)}⚡</span>${i==2?'<span class="dis">−1</span>':''}</button></div>`).join('')}</div><div class="card bd tbd" style="padding:6px">${tbBoard()}</div></div>${pl(1-ME)}<div class="side"><div class="hd"><h1>${ED.title}</h1>${o==null?'<button class="sm" onclick="quitGame()">Leave</button>':''}</div>${recapTB()}<div class="card" id="log">${G.log.map(l=>`<div class="${l.startsWith(nm(LOC)+' ')||l.startsWith(nm(LOC)+':')?'me':l.startsWith(nm(1-LOC)+' ')||l.startsWith(nm(1-LOC)+':')?'ri':''}">${l}</div>`).join('')}</div>`+settingsBox()+rulesTB()+`</div>`+mSheet()+`</div>`;
+  const was=[...document.querySelectorAll('.side details')].map(d=>d.open),sc=[...document.querySelectorAll('.own')].map(e=>e.scrollTop),shT=[...document.querySelectorAll('.msh')].map(e=>e.scrollTop),lgEl=document.getElementById('log'),lgTop=lgEl?lgEl.scrollTop:0;document.body.className='ingame';app.innerHTML=h;const lgNew=document.getElementById('log');if(lgNew)lgNew.scrollTop=lgTop;document.querySelectorAll('.side details').forEach((d,i)=>{if(was[i])d.open=true});document.querySelectorAll('.own').forEach((e,i)=>{e.scrollTop=sc[i]||0});document.querySelectorAll('.msh').forEach((e,i)=>{e.scrollTop=shT[i]||0});if(PK){const el=document.querySelector(PK.sel);if(!el||el.src!==PK.src)hidePeek()}}
+function recapTB(){return ''}
+function rulesTB(){const p=t=>`<p>${t}</p>`;return `<details class="card"><summary><b>How to play: Tokyo Bay</b></summary>`+[
+`<b>Win</b> in any of these ways, at any moment: your Rival has 0 ❤️; both markers are on the last tile of your side; you have captured 3 Debris tiles; or you meet the victory condition printed on one of your Power cards.`,
+`<b>1. Roll</b> 6 dice up to 3 times (5 on the very first turn). Tap dice to hold them. Spend dice tokens ${DT} before the first roll for extra dice (8 at most). Support tokens you took last turn are extra dice you cannot reroll.`,
+`<b>2. Resolve</b> ${SM} 1 damage each, ${HL} heal 1, ${VL} 1 energy. ${FM} ${DS}: three of a kind pull that marker 1 space towards your side, each extra one pulls 1 more. ${SP}: your monster's power.`,
+`<b>Tracks:</b> each track has 4 spaces on each side of the start tile. When a marker moves onto a water space, a Debris tile is drawn and placed there. Every tile the marker moves onto gives its bonus to the player pulling: ${TBIC[1]} dice token, ${TBIC[2]} heal 1, ${TBIC[3]} 1 energy, ${TBIC[4]} 1 damage to the Rival. Pulling beyond your last space captures a tile instead.`,
+`<b>Support tokens:</b> after resolving, you take one token for each of: Fame or Destruction rolled fewer than 3 times, ${SP} that did not activate your power, ${HL} rolled at full life (up to 4). Pick any of your unused tokens; each is used once, as a die, next turn.`,
+`<b>3. Buy</b> as many cards as you can pay. The card on the right costs 1 less. 2 ⚡ replaces all three. Buy nothing and you gain 1 ⚡ at the end of your turn. Keep and Reactive cards stay, Discard cards work once.`].map(p).join('')+`</details>`}
+// ---- the edition control and its online side ----
+function edBox(){const lock=!!NET&&!LB.host;return `<div class="card bar ed" id="edbox"><b>Edition</b><div class="row">${['c','b'].map(k=>`<button class="${ED.id==k?'p':''}" ${lock||NET&&STARTED?'disabled':''} onclick="setEd('${k}')">${EDT[k].name}</button>`).join('')}</div><span class="mk">${lock?'The host chooses the edition.':ED.id=='b'?'Tokyo Bay: new board, Debris tiles, support tokens.':'Classic: the original game.'}</span></div>`}
+function setEd(k,fromHost){if(!EDT[k]||STARTED&&G&&G.over==null)return;if(NET&&!LB.host&&!fromHost)return;ED=EDT[k];if(!fromHost)try{localStorage.setItem('ss_edition',k)}catch(e){}
+  if(NET&&LB.host){LB.p=[-1,-1];LB.ready=false;NET.send({t:'ed',e:k});sendPicks()}if(NET&&!NET.dead&&!LB.started)lobbyDraw();else menu()}
+
 // ---- Online play (two players, lockstep: each move is sent to the other side) ----
 let ME=0,LOC=0,NET=null,NETPEER=null,DEPTH=0,PICK=0,STARTED=false,CLOSING=false;
+const ACTS_B=['tbAns','tbAm','tbBun'];
 const ACTS=['roll','tog','resolve','back','buy','refresh','end','put','sdt','domDiscard','hibDiscard','hibSleep','inPay','shRoll','tbStart','tbCancel','tbSkip','scpUse','reb','tsl','swp','amkt','kingPlace','kingMove','kpick','skipTok','tdlPick','spkMode','spkPick','unc'];
 const RAW={};
-ACTS.forEach(n=>{RAW[n]=window[n]});
+[...ACTS,...ACTS_B].forEach(n=>{RAW[n]=window[n]});
+// Classic-only actions do nothing in a Tokyo Bay game (the shared ones dispatch on G.ed themselves).
+ACTS.filter(n=>!['roll','tog','resolve','buy','refresh','end','sdt'].includes(n)).forEach(n=>{const f=RAW[n];RAW[n]=(...a)=>G&&G.ed?undefined:f(...a)});
+// ...and the Tokyo Bay actions do nothing in a Classic game.
+ACTS_B.forEach(n=>{const f=RAW[n];RAW[n]=(...a)=>G&&G.ed?f(...a):undefined});
 // Keys are sorted so that a state restored from a copy hashes the same as the original.
 function hashG(){return JSON.stringify([G,RS],(k,v)=>(k==='log'||k==='place')?undefined:v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.entries(v).sort()):v)}
-function runAct(n,a,who){const s=ME;ME=who;DEPTH++;try{RAW[n](...a)}finally{DEPTH--;ME=s}}
-ACTS.forEach(n=>{window[n]=function(...a){
+function runAct(n,a,who){const s=ME;ME=who;DEPTH++;try{RAW[n](...a);if(G&&G.ed==='b'&&G.over==null){tbCheck();if(G.over!=null)draw_()}}finally{DEPTH--;ME=s}}
+[...ACTS,...ACTS_B].forEach(n=>{window[n]=function(...a){
   if(DEPTH>0)return RAW[n](...a);if(DISC||G&&G.scP&&n!='scpUse')return;
   runAct(n,a,ME);
   SEQ++;
@@ -447,12 +819,12 @@ function dropMatch(){try{sessionStorage.removeItem(MKEY);localStorage.removeItem
 function loadMatch(st){try{const m=JSON.parse(st.getItem(MKEY));return m&&m.g&&Date.now()-m.at<MMAX?m:null}catch(e){return null}}
 function resumeBox(){const m=loadMatch(localStorage),note=NOTE?`<div class="card bar">${NOTE}</div>`:'';NOTE='';return note+(m?`<div class="card"><b>Unfinished online match (room ${clean(m.code)})</b><div class="row"><button class="p" onclick="resumeSaved()">Resume match</button><button onclick="dropMatch();menu()">Discard it</button></div></div>`:'')}
 function resumeSaved(){const m=loadMatch(localStorage)||loadMatch(sessionStorage);if(m)resumeMatch(m);else menu()}
-function resumeMatch(m){closeNet();clearInterval(RCT);LB={host:m.host,code:m.code,loc:m.loc,p:[m.g.t[0],m.g.t[1]],started:true};LOC=m.loc;ME=m.loc;STARTED=true;MID=m.seed;SEQ=m.seq;G=m.g;RS=m.rs;RNAME=m.rn;RESUMED=true;REJ=0;NET={send(){},close(){},dead:true};DISC=Date.now();startReconnect();if(LB.host)hostPeer();else rejoin();draw_()}
+function resumeMatch(m){ED=EDT[m.g.ed==='b'?'b':'c'];closeNet();clearInterval(RCT);LB={host:m.host,code:m.code,loc:m.loc,p:[m.g.t[0],m.g.t[1]],started:true};LOC=m.loc;ME=m.loc;STARTED=true;MID=m.seed;SEQ=m.seq;G=m.g;RS=m.rs;RNAME=m.rn;RESUMED=true;REJ=0;NET={send(){},close(){},dead:true};DISC=Date.now();startReconnect();if(LB.host)hostPeer();else rejoin();draw_()}
 function resumed(){DISC=null;RESUMED=false;clearInterval(RCT);RCT=null;saveMatch();draw_()}
 function leaveMatch(){dropMatch();clearInterval(RCT);RCT=null;DISC=null;RESUMED=false;STARTED=false;leaveLobby()}
 function forfeit(){clearInterval(RCT);RCT=null;if(!DISC||!G||G.over!=null)return;if(RESUMED){NOTE='Could not reach your opponent, so the saved match was closed.';leaveMatch();return}DISC=null;G.over=LOC;lg(`${rivName()} did not come back. ${nm(LOC)} wins!`);dropMatch();draw_();const n=RNAME;closeNet();RNAME=n;draw_()}
 function startReconnect(){clearInterval(RCT);RTICK=0;RCT=setInterval(()=>{if(!DISC){clearInterval(RCT);return}if(Date.now()-DISC>120000){forfeit();return}RTICK++;if(RTICK%4==0){if(LB.host){if(!NETPEER||NETPEER.destroyed)hostPeer();else if(NETPEER.disconnected){try{NETPEER.reconnect()}catch(e){}}}else rejoin()}draw_()},1000)}
-function rejoin(){if(REJ&&Date.now()-REJ<7000)return;REJ=Date.now();try{if(NETPEER)NETPEER.destroy()}catch(e){}const peer=new Peer(undefined,{config:{iceServers:ICE()}});NETPEER=peer;peer.on('open',()=>{const conn=peer.connect('skyshow-'+LB.code,{reliable:true});attach(conn,false)});peer.on('error',()=>{})}
+function rejoin(){if(REJ&&Date.now()-REJ<7000)return;REJ=Date.now();try{if(NETPEER)NETPEER.destroy()}catch(e){}const peer=new Peer(undefined,{config:{iceServers:ICE()}});NETPEER=peer;peer.on('open',()=>{const conn=peer.connect(BAYP+LB.code,{reliable:true});attach(conn,false)});peer.on('error',()=>{})}
 function opponentLeft(){
   if(CLOSING)return;
   if(STARTED){stopCount();if(G&&G.over==null){NET={send(){},close(){},dead:true};NETCONN={};if(!DISC){DISC=Date.now();startReconnect()}}else{NET=null;LB.again=false;LB.againR=false}draw_();return}
@@ -463,7 +835,7 @@ function opponentLeft(){
 let HBT=Date.now();setInterval(()=>{const now=Date.now(),froze=now-HBT>6000;HBT=now;if(froze)LASTRX=now;if(!NET||NET.dead)return;NET.send({t:'ping'});if(STARTED&&G&&G.over==null&&!DISC){if(now-LASTRX>10000){const c=NETCONN;NETCONN={};try{c.close()}catch(e){}opponentLeft()}else saveMatch()}},2000);
 addEventListener('pagehide',e=>{if(e.persisted)return;saveMatch();CLOSING=true;try{if(NETPEER)NETPEER.destroy()}catch(x){}});
 function closeNet(){CLOSING=true;RNAME=null;stopCount();if(NET){try{NET.close()}catch(e){}NET=null}if(NETPEER){try{NETPEER.destroy()}catch(e){}NETPEER=null}NETCONN=null;CLOSING=false}
-function startNet(seed,t0,t1,loc){stopCount();LOC=loc;ME=loc;STARTED=true;LB.started=true;LB.again=false;LB.againR=false;MID=seed;SEQ=0;DISC=null;RS=seed;startWith(t0,t1);draw_();saveMatch()}
+function startNet(seed,t0,t1,loc,ed){if(ed==='b'||ed==='c')ED=EDT[ed];stopCount();LOC=loc;ME=loc;STARTED=true;LB.started=true;LB.again=false;LB.againR=false;MID=seed;SEQ=0;DISC=null;RS=seed;startWith(t0,t1,ED.id=='b'?'b':undefined);draw_();saveMatch()}
 function hostClaim(who,i){
   if(LB.started)return;
   if(LB.p[1-who]===i){
@@ -482,22 +854,23 @@ function claimPick(i){
 function startOnline(){
   if(!LB.host||!NET||LB.started||LB.p[0]<0||LB.p[1]<0||!LB.ready)return;
   const seed=(Math.random()*4294967296)>>>0;
-  NET.send({t:'start',seed,t0:LB.p[0],t1:LB.p[1]});
-  startNet(seed,LB.p[0],LB.p[1],0);
+  NET.send({t:'start',seed,t0:LB.p[0],t1:LB.p[1],e:ED.id});
+  startNet(seed,LB.p[0],LB.p[1],0,ED.id);
 }
 function onRemote(m){
   if(m.t==='act'){if(!G||DISC)return;runAct(m.n,m.a,1-LOC);SEQ++;if(G)draw_();if(m.h!==undefined&&m.h!==hashG())mismatch();saveMatch()}
   else if(m.t==='state'){if(LB.host&&STARTED&&G&&m.seed===MID){if(m.seq>SEQ){G=m.g;RS=m.rs;SEQ=m.seq}NET.send({t:'sync',g:snapG(),rs:RS,seq:SEQ,seed:MID});resumed()}}else if(m.t==='sync'){if(!LB.host&&STARTED&&m.seed===MID){if(G&&m.seq===SEQ)m.g.log=G.log;G=m.g;RS=m.rs;SEQ=m.seq;resumed()}}else if(m.t==='name'){RNAME=clean(m.n);if(!RNAME||RNAME==='You')RNAME='Rival';if(STARTED)draw_();else lobbyDraw()}else if(m.t==='quit'){if(STARTED&&G&&G.over==null){DISC=null;G.over=LOC;lg(`${rivName()} left the match. ${nm(LOC)} wins!`);dropMatch();draw_()}}else if(m.t==='again'){LB.againR=true;draw_();maybeCount()}else if(m.t==='count'){if(!LB.host)countdown()}else if(m.t==='lobby'){if(STARTED&&G&&G.over!=null)toLobby()}else if(m.t==='claim'){if(LB.host)hostClaim(1,m.i)}
   else if(m.t==='picks'){LB.p=m.p;LB.ready=!!m.r;lobbyDraw()}
   else if(m.t==='ready'){if(LB.host&&!LB.started){LB.ready=!!m.r&&LB.p[1]>=0;sendPicks();lobbyDraw()}}
+  else if(m.t==='ed'){if(!LB.host&&!STARTED)setEd(m.e,true)}
   else if(m.t==='taken'){setStatus('That monster was just taken. Pick another one.');lobbyDraw()}
-  else if(m.t==='start'){if(!STARTED||(G&&G.over!=null))startNet(m.seed,m.t0,m.t1,1)}
+  else if(m.t==='start'){if(!STARTED||(G&&G.over!=null))startNet(m.seed,m.t0,m.t1,1,m.e)}
 }
 function attach(conn,isHost){
   conn.on('open',()=>{
     NETCONN=conn;LASTRX=Date.now();NET={send:m=>{if(conn.open)conn.send(m)},close:()=>conn.close()};NET.send({t:'name',n:myName()});
     if(STARTED&&G){if(!DISC){DISC=Date.now();startReconnect()}if(!isHost)NET.send({t:'state',seed:MID,seq:SEQ,g:snapG(),rs:RS});draw_();return}
-    if(isHost){sendPicks();setStatus('Opponent connected. Both of you pick a monster.')}
+    if(isHost){NET.send({t:'ed',e:ED.id});sendPicks();setStatus('Opponent connected. Both of you pick a monster.')}
     else setStatus('Connected. Pick your monster.');
     lobbyDraw();
   });
@@ -509,8 +882,8 @@ function lobbyDraw(){
   const L=LB.loc,both=!!NET&&!LB.started&&LB.p[0]>=0&&LB.p[1]>=0,go=both&&!!LB.ready;
   const wait=!both?'':LB.host?(go?rivName()+' is ready.':'Waiting for '+rivName()+' to press Ready.'):(LB.ready?'Waiting for '+rivName()+' to start the match.':'');
   document.body.className='';hidePeek();
-  app.innerHTML=`<h1>Online lobby</h1><p>Room code: <b>${LB.code}</b>${LB.host?' (share it with your opponent)':''}</p><p id="lst" class="mk">${LMSG}</p><div class="grid">`+
-    T.map((t,i)=>{
+  app.innerHTML=`<h1>Online lobby: ${ED.name}</h1>${LB.host||NET?edBox():''}<p>Room code: <b>${LB.code}</b>${LB.host?' (share it with your opponent)':''}</p><p id="lst" class="mk">${LMSG}</p><div class="grid">`+
+    ED.mon().map((t,i)=>{
       const mine=LB.p[L]===i,theirs=LB.p[1-L]===i;
       const dis=!NET||LB.started||theirs;
       return `<div class="pick"><button class="tc${t.img?' full':''}" style="background:${t.g};--r:${t.r};${mine?'outline:4px solid #ffd166;':''}"${dis?' disabled':''} onclick="claimPick(${i})" aria-label="${t.n}"><div class="gl"></div><span class="hpb">${t.hp} ❤️</span><div class="em">${t.img?`<img src="${t.img}" alt="">`:ART[i]}</div>${SKY}<div class="nm">${t.n}</div></button>${mine||theirs?`<span class="who ${mine?'me':''}">${mine?myName():rivName()}</span>`:''}<div class="cap">${t.p}</div></div>`;
@@ -518,11 +891,11 @@ function lobbyDraw(){
     `</div><p class="row">${LB.host?`<button class="${go?'p':''}"${go?'':' disabled'} onclick="startOnline()">Start match</button>`:`<button class="${LB.ready?'':'p'}"${NET&&LB.p[1]>=0&&!LB.started?'':' disabled'} onclick="toggleReady()">${LB.ready?'✅ Ready (click to undo)':'Ready'}</button>`}<button onclick="leaveLobby()">Leave</button><span class="mk" role="status">${wait}</span></p>`;
 }
 // Leaving a running match ends it at once for the other player too.
-function quitGame(){if(G&&G.over==null&&!confirm(STARTED?'Leave this match? Your opponent wins.':'Leave this game?'))return;FXQ=[];if(!STARTED){G=null;document.title='Skyline Showdown';menu();return}if(NET&&!DISC)NET.send({t:'quit'});dropMatch();setTimeout(leaveMatch,200)}
+function quitGame(){if(G&&G.over==null&&!confirm(STARTED?'Leave this match? Your opponent wins.':'Leave this game?'))return;FXQ=[];if(!STARTED){G=null;document.title=ED.title;menu();return}if(NET&&!DISC)NET.send({t:'quit'});dropMatch();setTimeout(leaveMatch,200)}
 // Why the game ended, in one line.
-function winWhy(){const w=G.over,l=1-w,s=w?-1:1,won=(m,n)=>G.pos[m]*s>=G.W[m][w]?n+' reached '+(w===LOC&&myName()==='You'?'your':nm(w)+"'s")+' Victory space':'';return G.hp[l]<=0?(l===LOC&&myName()==='You'?'You have':nm(l)+' has')+' no ❤️ left':won('g',FM+' Fame')||won('h',DS+' Destruction')||(posWin(w)?'Both markers are in the Spotlight Zone':'')}
+function winWhy(){if(G.ed)return tbWhy();const w=G.over,l=1-w,s=w?-1:1,won=(m,n)=>G.pos[m]*s>=G.W[m][w]?n+' reached '+(w===LOC&&myName()==='You'?'your':nm(w)+"'s")+' Victory space':'';return G.hp[l]<=0?(l===LOC&&myName()==='You'?'You have':nm(l)+' has')+' no ❤️ left':won('g',FM+' Fame')||won('h',DS+' Destruction')||(posWin(w)?'Both markers are in the Spotlight Zone':'')}
 let CNT=0,CTM=null;
-function endBox(){const won=G.over===LOC;let h=`<div class="card bar end ${won?'won':'lost'}"${STARTED?' style="animation:none"':''}><h2>${won?(myName()==='You'?'You win! 🎉':myName()+' wins! 🎉'):rivName()+' wins. 💥'}</h2><p class="why">${winWhy()}</p>`;
+function endBox(){const won=G.over===LOC;let h=`<div class="card bar end ${won?'won':'lost'}"${STARTED?' style="animation:none"':''}><h2>${G.over==2?'A tie! 🤝':won?(myName()==='You'?'You win! 🎉':myName()+' wins! 🎉'):rivName()+' wins. 💥'}</h2><p class="why">${winWhy()}</p>`;
 if(!STARTED)h+=`<div class="row"><button class="p" onclick="start(${G.t[0]})">Play again</button><button onclick="menu()">Change monster</button></div>`;
 else if(!NET)h+=`<p>${rivName()} has left.</p><button class="p" onclick="leaveMatch()">Back to menu</button>`;
 else{const chip=(n,r)=>`<span>${n}: <b>${r?'✅ Ready':'⏳ Not ready'}</b></span>`;h+=`<div class="row">${chip(myName(),LB.again)}${chip(rivName(),LB.againR)}</div>`;h+=CNT?`<div style="font-size:4rem;font-weight:800;line-height:1.2" aria-live="assertive">${CNT}</div>`:`<div class="row"><button class="p" onclick="againOnline()" ${LB.again?'disabled':''}>${LB.again?'Waiting for '+rivName()+'…':'Play again'}</button><button onclick="changeTitans()">Change monsters</button><button onclick="leaveMatch()">Leave</button></div>`}
@@ -530,7 +903,7 @@ return h+'</div>'}
 function againOnline(){if(!NET||LB.again)return;LB.again=true;NET.send({t:'again'});draw_();maybeCount()}
 function maybeCount(){if(LB.host&&NET&&LB.again&&LB.againR&&!CTM){NET.send({t:'count'});countdown()}}
 function stopCount(){clearInterval(CTM);CTM=null;CNT=0}
-function countdown(){stopCount();CNT=1;draw_();CTM=setInterval(()=>{if(CNT<3){CNT++;draw_();return}stopCount();if(LB.host&&NET){const seed=(Math.random()*4294967296)>>>0,t0=G.t[0],t1=G.t[1];NET.send({t:'start',seed,t0,t1});startNet(seed,t0,t1,0)}},1000)}
+function countdown(){stopCount();CNT=1;draw_();CTM=setInterval(()=>{if(CNT<3){CNT++;draw_();return}stopCount();if(LB.host&&NET){const seed=(Math.random()*4294967296)>>>0,t0=G.t[0],t1=G.t[1];NET.send({t:'start',seed,t0,t1,e:ED.id});startNet(seed,t0,t1,0,ED.id)}},1000)}
 function changeTitans(){if(!NET)return;NET.send({t:'lobby'});toLobby()}
 function toLobby(){stopCount();G=null;LB.again=false;LB.againR=false;LB.started=false;LB.p=[-1,-1];STARTED=false;LMSG='';LB.ready=false;if(LB.host)sendPicks();setStatus(LB.host?'Rematch! Both of you pick a monster.':'Rematch! Pick your monster.');lobbyDraw()}
 function leaveLobby(){document.title='Skyline Showdown';closeNet();dropMatch();LB={host:false,code:'',loc:0,p:[-1,-1],started:false};LMSG='';menu()}
@@ -541,7 +914,7 @@ function hostGame(){
   setStatus('Waiting for your opponent to join.');lobbyDraw();hostPeer();
 }
 function hostPeer(){
-  const peer=new Peer('skyshow-'+LB.code,{config:{iceServers:ICE()}});NETPEER=peer;
+  const peer=new Peer(BAYP+LB.code,{config:{iceServers:ICE()}});NETPEER=peer;
   peer.on('connection',conn=>{if(NET&&!(STARTED&&G&&G.over==null)){conn.close();return}attach(conn,true)});peer.on('disconnected',()=>{if(!peer.destroyed){try{peer.reconnect()}catch(e){}}});
   // During a match the room code must stay the same: the reconnect timer tries again.
   peer.on('error',e=>{if(STARTED){if(e.type==='unavailable-id')peer.destroy();return}if(e.type==='unavailable-id'){peer.destroy();hostGame()}else setStatus('Error: '+e.type)});
@@ -550,7 +923,7 @@ function joinGame(code){
   code=(code||'').trim().toUpperCase();if(!code)return;closeNet();dropMatch();STARTED=false;DISC=null;clearInterval(RCT);
   LMSG='';LB={host:false,code,loc:1,p:[-1,-1],started:false};setStatus('Connecting...');lobbyDraw();
   const peer=new Peer(undefined,{config:{iceServers:ICE()}});NETPEER=peer;
-  peer.on('open',()=>{const conn=peer.connect('skyshow-'+code,{reliable:true});attach(conn,false)});
+  peer.on('open',()=>{const conn=peer.connect(BAYP+code,{reliable:true});attach(conn,false)});
   peer.on('error',e=>setStatus(e.type==='peer-unavailable'?'No match with that code.':'Error: '+e.type));
 }
 function onlineBox(){return `<details class="card" open><summary><b>Play online (2 players)</b></summary><p class="mk">Host a game and share the code, or join with a code. Then each of you picks a different monster.</p><div class="row"><button class="p" onclick="hostGame()">Host a game</button><span class="mk">or</span><input id="cd" maxlength="4" placeholder="CODE" aria-label="Room code" onkeydown="if(event.key=='Enter')joinGame(this.value)" style="text-transform:uppercase;width:90px"><button onclick="joinGame(document.getElementById('cd').value)">Join</button></div></details>`}

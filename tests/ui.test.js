@@ -51,3 +51,14 @@ test('the host cannot start until the other player is ready, and a new monster c
   p.run("onRemote({t:'ready',r:true});startOnline()");
   assert.strictEqual(p.run('LB.started'), true);
 });
+
+test('the phone Cards sheet lists both players\' cards, tapping its tab again closes it, the menu resets it', () => {
+  const p = game({ keep: [['Alien Metabolism'], ['Snack Time']], ph: 'buy', mkt: ['Too Cute', 'Photoshoot', 'Made in a Lab'] });
+  p.run("draw_();msh('cards')");
+  assert.match(p.html, /class="arena" data-sh="cards"/);
+  assert.match(p.html, /<div class="msh">.*Alien Metabolism.*Snack Time/s);
+  p.run("msh('cards')");
+  assert.doesNotMatch(p.html, /class="msh"/);
+  p.run("msh('log');menu()");
+  assert.strictEqual(p.run('MSH'), '');
+});
